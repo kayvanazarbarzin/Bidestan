@@ -1,0 +1,2652 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="color-scheme" content="light">
+    <title>تقویم شرکت صنایع غذایی بیدستان</title>
+
+    <style>
+        /* ============================================================
+           فونت‌های Local
+           ============================================================ */
+        @font-face {
+            font-family: "Shabnam";
+            src: url("assets/fonts/Shabnam.woff2") format("woff2"),
+                 url("assets/fonts/Shabnam.woff") format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Shabnam";
+            src: url("assets/fonts/Shabnam-Medium.woff2") format("woff2");
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Shabnam";
+            src: url("assets/fonts/Shabnam-Bold.woff2") format("woff2");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* ============================================================
+           متغیرهای طراحی
+           ============================================================ */
+        :root {
+            --page-bg: #f4f6f7;
+            --surface: #ffffff;
+            --surface-soft: #f8fafb;
+            --border: #e5ebe7;
+            --text: #17211d;
+            --text-muted: #66736d;
+            --green: #0e7951;
+            --green-soft: #e7f6ef;
+            --green-border: #79b89b;
+            --red: #b43b3b;
+            --red-strong: #9d2f2f;
+            --red-soft: #fff1f1;
+            --red-event: #fff8f8;
+            --orange: #bf681c;
+            --orange-strong: #9e5214;
+            --orange-soft: #fff3e7;
+            --blue-gray: #e9f0f5;
+            --blue-gray-strong: #31546d;
+            --shadow-sm: 0 1px 2px rgba(23, 33, 29, .05);
+            --shadow: 0 14px 34px rgba(20, 41, 33, .09);
+            --shadow-lg: 0 26px 60px rgba(15, 33, 26, .14);
+            --radius-lg: 16px;
+            --radius-md: 11px;
+            --focus: #1d6fb8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .sr-only {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0, 0, 0, 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
+
+        html {
+            min-width: 320px;
+            background: var(--page-bg);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 8% 8%, rgba(14, 121, 81, .07), transparent 26%),
+                radial-gradient(circle at 94% 18%, rgba(14, 121, 81, .05), transparent 22%),
+                var(--page-bg);
+            color: var(--text);
+            font-family: "Shabnam", Tahoma, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        button,
+        select {
+            font: inherit;
+        }
+
+        button,
+        select,
+        [tabindex] {
+            outline: none;
+        }
+
+        button:focus-visible,
+        select:focus-visible,
+        [tabindex]:focus-visible {
+            outline: 3px solid rgba(29, 111, 184, 0.24);
+            outline-offset: 2px;
+        }
+
+        .site-header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            z-index: 3;
+        }
+
+        .site-header__inner {
+            width: min(1240px, calc(100% - 32px));
+            min-height: 74px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            object-fit: contain;
+            padding: 3px;
+            border-radius: 10px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: clamp(17px, 2vw, 22px);
+            line-height: 1.45;
+            font-weight: 700;
+            color: #233038;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .portal-button {
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid #cfe0d5;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            color: #215d3b;
+            background: #f3faf6;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            text-decoration: none;
+            transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease, box-shadow 140ms ease;
+        }
+
+        .portal-button:hover {
+            box-shadow: var(--shadow-sm);
+            background: #e8f5ed;
+            border-color: #a9ccb6;
+            color: #174b2e;
+        }
+
+        .portal-button:active {
+            transform: translateY(1px);
+        }
+
+        .portal-button svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+        }
+
+        .page-shell {
+            width: min(1240px, calc(100% - 32px));
+            margin: 28px auto 24px;
+        }
+
+        .calendar-card {
+            position: relative;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .calendar-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--green-border));
+        }
+
+        .calendar-top {
+            padding: 22px 22px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mode-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .segmented-control {
+            display: inline-grid;
+            grid-template-columns: 1fr 1fr;
+            min-width: min(100%, 360px);
+            padding: 4px;
+            gap: 4px;
+            background: #f1f4f5;
+            border: 1px solid #e1e6e8;
+            border-radius: 12px;
+            box-shadow: inset 0 1px 2px rgba(23, 33, 29, .05);
+        }
+
+        .mode-button {
+            min-height: 44px;
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #44535b;
+            cursor: pointer;
+            transition: background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .15s ease;
+            font-weight: 500;
+        }
+
+        .mode-button:hover:not([aria-pressed="true"]) {
+            color: #263238;
+        }
+
+        .mode-button[aria-pressed="true"] {
+            background: var(--surface);
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(25, 39, 47, .1);
+            transform: translateY(-1px);
+        }
+
+        .mode-button--official[aria-pressed="true"] {
+            color: var(--red-strong);
+            border-color: #e4baba;
+        }
+
+        .mode-button--work[aria-pressed="true"] {
+            color: var(--orange-strong);
+            border-color: #ebc49e;
+        }
+
+        .mode-summary {
+            min-width: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .mode-summary__title {
+            font-weight: 700;
+            color: #26343b;
+        }
+
+        .mode-summary__hint {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .toolbar {
+            margin-top: 18px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar__nav,
+        .toolbar__center {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toolbar__center {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .control-button,
+        .control-select {
+            min-height: 44px;
+            border-radius: 9px;
+            border: 1px solid #d7dfe3;
+            background: #fff;
+            color: #2d3a41;
+            transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease;
+        }
+
+        .control-button {
+            padding: 7px 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+
+        .control-button:hover {
+            background: #f7f9fa;
+            border-color: #cbd5da;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .control-button:active {
+            transform: translateY(1px);
+        }
+
+        .control-button--today {
+            color: var(--green);
+            border-color: #b8d7c5;
+            background: #fbfefc;
+            font-weight: 700;
+        }
+
+        .control-button--today:hover {
+            background: var(--green-soft);
+            border-color: var(--green-border);
+        }
+
+        .control-select {
+            min-width: 126px;
+            padding: 7px 10px 7px 34px;
+            cursor: pointer;
+            color: #2c3940;
+        }
+
+        .control-select--year {
+            min-width: 104px;
+        }
+
+        .period-title {
+            margin: 16px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 16px;
+            color: #324149;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .period-title__mode {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        [data-mode="official"] .period-title__mode {
+            background: var(--red-soft);
+            color: var(--red-strong);
+        }
+
+        [data-mode="work"] .period-title__mode {
+            background: var(--orange-soft);
+            color: var(--orange-strong);
+        }
+
+        .dataset-message {
+            margin-top: 10px;
+            min-height: 22px;
+            text-align: center;
+            color: #77642d;
+            font-size: 12px;
+        }
+
+        .dataset-message:empty {
+            min-height: 0;
+            margin-top: 0;
+        }
+
+        .calendar-area {
+            padding: 18px 18px 20px;
+        }
+
+        .calendar-grid {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .calendar-grid__row {
+            display: grid;
+            grid-template-columns: 64px repeat(7, minmax(0, 1fr));
+            direction: rtl;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .weekday-header,
+        .week-header {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 5px;
+            background: #f5f7f8;
+            color: #425159;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: .2px;
+        }
+
+        .weekday-header--friday {
+            background: #fff4f4;
+            color: var(--red-strong);
+        }
+
+        .week-header {
+            background: var(--blue-gray);
+            color: var(--blue-gray-strong);
+        }
+
+        .week-cell {
+            min-height: 112px;
+            background: var(--blue-gray);
+            color: var(--blue-gray-strong);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 3px;
+            font-weight: 700;
+        }
+
+        .week-cell__number {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .week-cell__label {
+            font-size: 9px;
+            font-weight: 500;
+            opacity: .8;
+        }
+
+        .day-cell,
+        .day-cell--empty {
+            min-width: 0;
+            min-height: 112px;
+            background: var(--surface);
+        }
+
+        .day-cell {
+            position: relative;
+            border: 0;
+            margin: 0;
+            padding: 9px;
+            text-align: right;
+            color: var(--text);
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 5px;
+            transition: background-color .16s ease, box-shadow .16s ease;
+        }
+
+        .day-cell:hover {
+            background-color: rgba(14, 121, 81, .035);
+            box-shadow: inset 0 0 0 1px rgba(42, 70, 82, .14);
+            z-index: 1;
+        }
+
+        .day-cell__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .day-number {
+            font-size: 17px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .mode-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex: 0 0 auto;
+            opacity: .42;
+        }
+
+        [data-mode="official"] .mode-dot {
+            background: var(--red);
+        }
+
+        [data-mode="work"] .mode-dot {
+            background: var(--orange);
+        }
+
+        .day-cell.is-special .mode-dot {
+            width: 9px;
+            height: 9px;
+            opacity: 1;
+        }
+
+        .day-cell__event {
+            color: #58676e;
+            font-size: 11px;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+            min-height: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .day-cell__status {
+            margin-top: auto;
+            width: fit-content;
+            max-width: 100%;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 600;
+            line-height: 1.7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #59676d;
+            background: #f1f4f5;
+        }
+
+        .day-cell.is-friday {
+            background: var(--red-event);
+        }
+
+        .day-cell.is-friday .day-number {
+            color: var(--red-strong);
+        }
+
+        .day-cell.is-official-event:not(.is-official-holiday):not(.is-friday) {
+            background: #fffafa;
+        }
+
+        .day-cell.is-official-holiday {
+            background: var(--red-soft);
+            box-shadow: inset 0 0 0 1px #e2aaaa;
+        }
+
+        .day-cell.is-official-holiday .day-number,
+        .day-cell.is-official-holiday .day-cell__event {
+            color: var(--red-strong);
+        }
+
+        .day-cell.is-official-holiday .day-cell__status {
+            background: #f9dede;
+            color: var(--red-strong);
+        }
+
+        .day-cell.is-company-holiday,
+        .day-cell.is-weekly-holiday:not(.is-friday) {
+            background: var(--orange-soft);
+            box-shadow: inset 0 0 0 1px #efc395;
+        }
+
+        .day-cell.is-company-holiday .day-number,
+        .day-cell.is-weekly-holiday:not(.is-friday) .day-number,
+        .day-cell.is-company-holiday .day-cell__event,
+        .day-cell.is-weekly-holiday:not(.is-friday) .day-cell__event {
+            color: var(--orange-strong);
+        }
+
+        .day-cell.is-company-holiday .day-cell__status,
+        .day-cell.is-weekly-holiday .day-cell__status {
+            background: #f9dfc5;
+            color: var(--orange-strong);
+        }
+
+        .day-cell.is-working-exception {
+            background: #f4fbf6;
+            box-shadow: inset 0 0 0 1px #9bc8aa;
+        }
+
+        .day-cell.is-working-exception .day-cell__status {
+            background: #dff1e5;
+            color: #2d6c48;
+        }
+
+        .day-cell.is-today {
+            box-shadow: inset 0 0 0 2px var(--green-border), inset 0 0 0 4px rgba(14, 121, 81, .12);
+            z-index: 2;
+        }
+
+        .day-cell.is-today.is-official-holiday,
+        .day-cell.is-today.is-company-holiday,
+        .day-cell.is-today.is-weekly-holiday,
+        .day-cell.is-today.is-working-exception {
+            box-shadow: inset 0 0 0 2px var(--green-border), inset 0 0 0 4px rgba(255,255,255,.8);
+        }
+
+        .today-badge {
+            position: absolute;
+            left: 7px;
+            bottom: 7px;
+            background: linear-gradient(135deg, var(--green), var(--green-border));
+            color: #fff;
+            border-radius: 999px;
+            padding: 1px 5px;
+            font-size: 8px;
+            line-height: 1.7;
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(14, 121, 81, .3);
+        }
+
+        .day-cell--empty {
+            background: #fafbfb;
+        }
+
+        .day-details {
+            margin-top: 14px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            border-radius: 11px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .day-details[hidden] {
+            display: none;
+        }
+
+        .day-details__head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .day-details__title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #28363d;
+        }
+
+        .day-details__date {
+            margin-top: 2px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .details-close {
+            flex: 0 0 auto;
+            width: 44px;
+            height: 44px;
+            border: 1px solid #d8e0e4;
+            border-radius: 8px;
+            background: #fff;
+            color: #536269;
+            cursor: pointer;
+            transition: background-color .16s ease, border-color .16s ease;
+        }
+
+        .details-close:hover {
+            background: #f4f6f7;
+            border-color: #c3ccd0;
+        }
+
+        .day-details__body {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            color: #44535b;
+            font-size: 12px;
+        }
+
+        .detail-chip {
+            border-radius: 999px;
+            padding: 3px 8px;
+            border: 1px solid #d8e0e3;
+            background: #fff;
+            color: #4c5c64;
+        }
+
+        .detail-chip--red {
+            border-color: #e5bcbc;
+            background: #fff4f4;
+            color: var(--red-strong);
+        }
+
+        .detail-chip--orange {
+            border-color: #edc49d;
+            background: #fff7ef;
+            color: var(--orange-strong);
+        }
+
+        .detail-chip--green {
+            border-color: #b5d4c1;
+            background: #f2faf5;
+            color: #2d6a47;
+        }
+
+        .detail-text {
+            flex-basis: 100%;
+            padding-top: 2px;
+            color: #3f4d54;
+            overflow-wrap: anywhere;
+        }
+
+        .legend {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px 14px;
+            align-items: center;
+            color: #5c6970;
+            font-size: 11px;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .legend-swatch {
+            width: 13px;
+            height: 13px;
+            border-radius: 4px;
+            border: 1px solid #d7dfe3;
+            background: #fff;
+            flex: 0 0 auto;
+        }
+
+        .legend-swatch--today {
+            border: 2px solid var(--green-border);
+            background: #fff;
+        }
+
+        .legend-swatch--friday,
+        .legend-swatch--official {
+            background: var(--red-soft);
+            border-color: #e2aaaa;
+        }
+
+        .legend-swatch--event {
+            background: #fffafa;
+            border-color: #edd4d4;
+            position: relative;
+        }
+
+        .legend-swatch--event::after {
+            content: "";
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--red);
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        .legend-swatch--workday {
+            background: #fff;
+            border-color: #cfd8dc;
+        }
+
+        .legend-swatch--company {
+            background: var(--orange-soft);
+            border-color: #efc395;
+        }
+
+        .legend-swatch--exception {
+            background: #f4fbf6;
+            border-color: #9bc8aa;
+        }
+
+        .legend-swatch--week {
+            background: var(--blue-gray);
+            border-color: #c6d5df;
+        }
+
+        .site-footer {
+            width: min(1240px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 0 0 24px;
+            color: #758188;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .page-shell,
+            .site-header__inner,
+            .site-footer {
+                width: min(100% - 20px, 1240px);
+            }
+
+            .site-header__inner {
+                min-height: 66px;
+            }
+
+            .brand-subtitle {
+                display: none;
+            }
+
+            .page-shell {
+                margin-top: 16px;
+            }
+
+            .calendar-top {
+                padding: 16px 14px 14px;
+            }
+
+            .mode-row {
+                align-items: stretch;
+            }
+
+            .segmented-control {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .mode-summary {
+                min-width: 0;
+                width: 100%;
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .toolbar__nav,
+            .toolbar__center {
+                justify-content: center;
+            }
+
+            .toolbar__nav--prev {
+                order: 2;
+            }
+
+            .toolbar__center {
+                order: 1;
+            }
+
+            .toolbar__nav--next {
+                order: 3;
+            }
+
+            .calendar-area {
+                padding: 12px 8px 14px;
+            }
+
+            .calendar-grid__row {
+                grid-template-columns: 48px repeat(7, minmax(0, 1fr));
+            }
+
+            .weekday-header,
+            .week-header {
+                min-height: 42px;
+                padding: 6px 2px;
+                font-size: 11px;
+            }
+
+            .week-cell,
+            .day-cell,
+            .day-cell--empty {
+                min-height: 88px;
+            }
+
+            .day-cell {
+                padding: 7px 5px;
+                gap: 3px;
+            }
+
+            .day-number {
+                font-size: 15px;
+            }
+
+            .day-cell__event {
+                font-size: 9px;
+                line-height: 1.55;
+                -webkit-line-clamp: 2;
+            }
+
+            .day-cell__status {
+                padding: 1px 4px;
+                font-size: 8px;
+            }
+
+            .today-badge {
+                left: 4px;
+                bottom: 4px;
+                font-size: 7px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                font-size: 14px;
+            }
+
+            .site-header__inner,
+            .page-shell,
+            .site-footer {
+                width: calc(100% - 12px);
+            }
+
+            .site-header__inner {
+                gap: 8px;
+            }
+
+            .brand {
+                gap: 8px;
+            }
+
+            .brand-mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 9px;
+            }
+
+            .brand h1 {
+                font-size: 15px;
+            }
+
+            .calendar-card {
+                border-radius: 12px;
+            }
+
+            .calendar-top {
+                padding: 12px 10px;
+            }
+
+            .mode-button {
+                min-height: 44px;
+                padding-inline: 8px;
+                font-size: 12px;
+            }
+
+            .toolbar {
+                gap: 8px;
+            }
+
+            .toolbar__center {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr auto;
+            }
+
+            .control-select {
+                width: 100%;
+                min-width: 0;
+                padding-inline: 7px;
+                font-size: 12px;
+            }
+
+            .control-button {
+                min-height: 44px;
+                padding: 6px 9px;
+                font-size: 11px;
+            }
+
+            .toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .toolbar__center {
+                grid-column: 1 / -1;
+            }
+
+            .toolbar__nav {
+                display: flex;
+                width: 100%;
+            }
+
+            .toolbar__nav .control-button {
+                width: 100%;
+            }
+
+            .period-title {
+                margin-top: 12px;
+                font-size: 14px;
+            }
+
+            .calendar-area {
+                padding: 8px 4px 12px;
+            }
+
+            .calendar-grid {
+                border-radius: 9px;
+            }
+
+            .calendar-grid__row {
+                grid-template-columns: 34px repeat(7, minmax(0, 1fr));
+            }
+
+            .weekday-header,
+            .week-header {
+                min-height: 38px;
+                font-size: 9px;
+                padding: 4px 1px;
+            }
+
+            .week-cell,
+            .day-cell,
+            .day-cell--empty {
+                min-height: 76px;
+            }
+
+            .week-cell {
+                padding: 3px 1px;
+            }
+
+            .week-cell__number {
+                font-size: 12px;
+            }
+
+            .week-cell__label {
+                display: none;
+            }
+
+            .day-cell {
+                padding: 5px 3px;
+            }
+
+            .day-cell__top {
+                gap: 3px;
+            }
+
+            .day-number {
+                font-size: 13px;
+            }
+
+            .mode-dot {
+                width: 5px;
+                height: 5px;
+            }
+
+            .day-cell.is-special .mode-dot {
+                width: 7px;
+                height: 7px;
+            }
+
+            .day-cell__event {
+                font-size: 8px;
+                line-height: 1.45;
+                -webkit-line-clamp: 2;
+            }
+
+            .day-cell__status {
+                padding: 1px 3px;
+                font-size: 7px;
+            }
+
+            .today-badge {
+                left: 3px;
+                bottom: 3px;
+                padding: 1px 4px;
+                font-size: 6px;
+            }
+
+            .legend {
+                gap: 6px 10px;
+                font-size: 10px;
+            }
+
+            .legend-swatch {
+                width: 11px;
+                height: 11px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .calendar-grid__row {
+                grid-template-columns: 31px repeat(7, minmax(0, 1fr));
+            }
+
+            .weekday-header,
+            .week-header {
+                font-size: 8px;
+            }
+
+            .week-cell,
+            .day-cell,
+            .day-cell--empty {
+                min-height: 70px;
+            }
+
+            .day-cell__event {
+                -webkit-line-clamp: 1;
+                font-size: 9px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .site-header__inner {
+                gap: 10px;
+            }
+
+            .portal-button {
+                min-height: 44px;
+                padding: 7px 10px;
+                font-size: 11px;
+                gap: 6px;
+            }
+
+            .portal-button svg {
+                width: 14px;
+                height: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <div class="brand">
+                <img class="brand-mark" src="assets/images/bidestan-logo.jpg" alt="لوگوی شرکت صنایع غذایی بیدستان">
+                <div>
+                    <h1>تقویم شرکت صنایع غذایی بیدستان</h1>
+                    <div class="brand-subtitle">تقویم سازمانی شمسی</div>
+                </div>
+            </div>
+
+            <a class="portal-button" href="http://dc.amgb.local" aria-label="بازگشت به پرتال شرکت">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>بازگشت به پرتال</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="calendar-card" id="calendarCard" data-mode="official" aria-label="تقویم سازمانی">
+            <div class="calendar-top">
+                <div class="mode-row">
+                    <div class="segmented-control" role="group" aria-label="انتخاب نوع تقویم">
+                        <button class="mode-button mode-button--official" id="officialModeButton" type="button" aria-pressed="true">
+                            تقویم رسمی
+                        </button>
+                        <button class="mode-button mode-button--work" id="workModeButton" type="button" aria-pressed="false">
+                            تقویم کاری
+                        </button>
+                    </div>
+
+                    <div class="mode-summary" aria-live="polite">
+                        <div class="mode-summary__title" id="modeSummaryTitle">تقویم رسمی</div>
+                        <div class="mode-summary__hint" id="modeSummaryHint">تعطیلات و مناسبت‌های رسمی تعریف‌شده برای سال انتخابی</div>
+                    </div>
+                </div>
+
+                <div class="toolbar" aria-label="کنترل‌های تقویم">
+                    <div class="toolbar__nav toolbar__nav--prev">
+                        <button class="control-button" id="prevMonthButton" type="button" aria-label="ماه قبل" title="ماه قبل">
+                            <span aria-hidden="true">›</span>
+                            <span>ماه قبل</span>
+                        </button>
+                    </div>
+
+                    <div class="toolbar__center">
+                        <label class="sr-only" for="monthSelect">ماه</label>
+                        <select class="control-select" id="monthSelect" aria-label="انتخاب ماه شمسی"></select>
+
+                        <label class="sr-only" for="yearSelect">سال</label>
+                        <select class="control-select control-select--year" id="yearSelect" aria-label="انتخاب سال شمسی"></select>
+
+                        <button class="control-button control-button--today" id="todayButton" type="button" aria-label="رفتن به امروز">
+                            امروز
+                        </button>
+                    </div>
+
+                    <div class="toolbar__nav toolbar__nav--next">
+                        <button class="control-button" id="nextMonthButton" type="button" aria-label="ماه بعد" title="ماه بعد">
+                            <span>ماه بعد</span>
+                            <span aria-hidden="true">‹</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="period-title" aria-live="polite">
+                    <span id="periodTitle"></span>
+                    <span class="period-title__mode" id="periodModeLabel">رسمی</span>
+                </div>
+                <div class="dataset-message" id="datasetMessage" aria-live="polite"></div>
+            </div>
+
+            <div class="calendar-area">
+                <div class="calendar-grid" id="calendarGrid" role="grid" aria-label="نمای ماهانه تقویم شمسی"></div>
+
+                <section class="day-details" id="dayDetails" hidden aria-live="polite">
+                    <div class="day-details__head">
+                        <div>
+                            <h2 class="day-details__title" id="dayDetailsTitle">جزئیات روز</h2>
+                            <div class="day-details__date" id="dayDetailsDate"></div>
+                        </div>
+                        <button class="details-close" id="dayDetailsClose" type="button" aria-label="بستن جزئیات روز">×</button>
+                    </div>
+                    <div class="day-details__body" id="dayDetailsBody"></div>
+                </section>
+
+                <div class="legend" id="legend" aria-label="راهنمای رنگ‌های تقویم"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">شرکت صنایع غذایی بیدستان</footer>
+
+    <script>
+        "use strict";
+
+        /* ============================================================
+           بخش قابل ویرایش توسط مدیر سیستم
+           فقط این قسمت برای تنظیم تقویم کاری شرکت و محدوده سال‌ها ویرایش شود.
+           ============================================================ */
+
+        const COMPANY_CALENDAR_CONFIG = {
+            /*
+             * شماره روزهای هفته:
+             * 0 = شنبه
+             * 1 = یکشنبه
+             * 2 = دوشنبه
+             * 3 = سه‌شنبه
+             * 4 = چهارشنبه
+             * 5 = پنجشنبه
+             * 6 = جمعه
+             *
+             * حالت پیش‌فرض: فقط جمعه تعطیل است.
+             * برای تعطیل کردن پنجشنبه‌ها مقدار 5 را نیز اضافه کنید:
+             * weeklyHolidays: [5, 6]
+             */
+            weeklyHolidays: [6],
+
+            /* تعطیلی‌های موردی شرکت - فرمت تاریخ حتماً YYYY/MM/DD باشد. */
+            companyHolidays: [
+                // نمونه افزودن رکورد:
+                // { date: "1405/05/20", title: "تعطیلی شرکت" }
+            ],
+
+            /*
+             * روزهای کاری استثنایی.
+             * این بخش بالاترین اولویت را دارد و می‌تواند حتی یک جمعه را کاری کند.
+             */
+            workingExceptions: [
+                // نمونه افزودن رکورد:
+                // { date: "1405/06/14", title: "روز کاری طبق برنامه تولید" }
+            ],
+
+            /*
+             * برنامه شیفت پنجشنبه‌ها.
+             * از تاریخ startDate به بعد، پنجشنبه‌ها یک هفته در میان تعطیل شیفت
+             * می‌شوند (اولین پنجشنبه از startDate تعطیل شیفت است، پنجشنبه بعدی
+             * کاری، و به همین ترتیب تا انتها). قبل از startDate، تقویم کاری
+             * هیچ وضعیت کاری/غیرکاری‌ای نمایش نمی‌دهد — به‌جز جمعه‌ها که طبق
+             * weeklyHolidays همیشه تعطیل هستند.
+             * برای غیرفعال‌کردن کامل این برنامه، enabled را false کنید.
+             */
+            thursdayShiftSchedule: {
+                enabled: true,
+                startDate: "1405/05/08"
+            },
+
+            /* محدوده سال‌های قابل انتخاب در رابط کاربری. */
+            yearRange: {
+                min: 1390,
+                max: 1420
+            }
+        };
+
+        /* ============================================================
+           پایان بخش قابل ویرایش توسط مدیر سیستم
+           کدهای پایین‌تر برای استفاده عادی نیاز به تغییر ندارند.
+           ============================================================ */
+
+
+        /* ============================================================
+           داده مستقل تقویم رسمی هر سال
+           نکته: تاریخ‌های قمری با الگوریتم تقریبی تولید نمی‌شوند.
+           اگر سالی در این Dataset تعریف نشده باشد هیچ مناسبت رسمی حدس زده نمی‌شود.
+           داده سال 1405 بر مبنای تقویم رسمی کشور منتشرشده توسط مرکز تقویم
+           مؤسسه ژئوفیزیک دانشگاه تهران و فهرست مناسبت‌های رسمی همان سال تنظیم شده است.
+           ============================================================ */
+
+        const OFFICIAL_CALENDAR_DATA = {
+            1405: {
+                source: "تقویم رسمی کشور سال ۱۴۰۵ هجری شمسی",
+                holidays: [
+                    { date: "1405/01/01", title: "عید سعید فطر؛ آغاز نوروز" },
+                    { date: "1405/01/02", title: "تعطیل به مناسبت عید سعید فطر؛ عید نوروز" },
+                    { date: "1405/01/03", title: "عید نوروز" },
+                    { date: "1405/01/04", title: "عید نوروز" },
+                    { date: "1405/01/12", title: "روز جمهوری اسلامی ایران" },
+                    { date: "1405/01/13", title: "روز طبیعت" },
+                    { date: "1405/01/25", title: "شهادت امام جعفر صادق (ع)" },
+                    { date: "1405/03/06", title: "عید سعید قربان" },
+                    { date: "1405/03/14", title: "عید سعید غدیر خم؛ رحلت امام خمینی (ره)" },
+                    { date: "1405/03/15", title: "قیام ۱۵ خرداد" },
+                    { date: "1405/04/03", title: "تاسوعای حسینی" },
+                    { date: "1405/04/04", title: "عاشورای حسینی" },
+                    { date: "1405/05/13", title: "اربعین حسینی" },
+                    { date: "1405/05/21", title: "رحلت رسول اکرم (ص) و شهادت امام حسن مجتبی (ع)" },
+                    { date: "1405/05/22", title: "شهادت امام رضا (ع)" },
+                    { date: "1405/05/30", title: "شهادت امام حسن عسکری (ع)" },
+                    { date: "1405/06/08", title: "میلاد رسول اکرم (ص) و امام جعفر صادق (ع)" },
+                    { date: "1405/08/22", title: "شهادت حضرت فاطمه زهرا (س)" },
+                    { date: "1405/10/02", title: "ولادت امام علی (ع) و روز پدر" },
+                    { date: "1405/10/16", title: "مبعث حضرت رسول اکرم (ص)" },
+                    { date: "1405/11/04", title: "ولادت حضرت قائم (عج) و جشن نیمه شعبان" },
+                    { date: "1405/11/22", title: "پیروزی انقلاب اسلامی ایران" },
+                    { date: "1405/12/09", title: "شهادت حضرت علی (ع)" },
+                    { date: "1405/12/19", title: "عید سعید فطر" },
+                    { date: "1405/12/20", title: "تعطیل به مناسبت عید سعید فطر" },
+                    { date: "1405/12/29", title: "روز ملی شدن صنعت نفت ایران" }
+                ],
+                events: [
+                    { date: "1405/01/01", title: "عید سعید فطر؛ عید نوروز - سال ۱۴۰۵ هجری شمسی" },
+                    { date: "1405/01/02", title: "عید نوروز؛ آغاز عملیات فتح‌المبین؛ روز جهانی آب" },
+                    { date: "1405/01/03", title: "عید نوروز؛ روز جهانی هواشناسی" },
+                    { date: "1405/01/04", title: "عید نوروز" },
+                    { date: "1405/01/06", title: "زادروز زرتشت پیامبر" },
+                    { date: "1405/01/07", title: "روز هنرهای نمایشی" },
+                    { date: "1405/01/12", title: "روز جمهوری اسلامی ایران" },
+                    { date: "1405/01/13", title: "روز طبیعت" },
+                    { date: "1405/01/15", title: "روز ذخایر ژنتیکی و زیستی" },
+                    { date: "1405/01/17", title: "روز فرهنگ پهلوانی و ورزش زورخانه‌ای" },
+                    { date: "1405/01/18", title: "روز سلامتی" },
+                    { date: "1405/01/20", title: "روز ملی فناوری هسته‌ای؛ روز هنر انقلاب اسلامی؛ شهادت سید مرتضی آوینی" },
+                    { date: "1405/01/21", title: "شهادت امیر سپهبد علی صیاد شیرازی؛ تأسیس بنیاد مسکن انقلاب اسلامی" },
+                    { date: "1405/01/25", title: "شهادت امام جعفر صادق (ع)؛ بزرگداشت عطار نیشابوری" },
+                    { date: "1405/01/29", title: "روز ارتش جمهوری اسلامی و نیروی زمینی" },
+                    { date: "1405/01/30", title: "ولادت حضرت معصومه (س)؛ روز دختران؛ روز آزمایشگاهیان" },
+                    { date: "1405/01/31", title: "روز گندم و نان" },
+
+                    { date: "1405/02/01", title: "بزرگداشت سعدی؛ روز نثر فارسی؛ روز شهدای ورزشکار" },
+                    { date: "1405/02/02", title: "تأسیس سپاه پاسداران انقلاب اسلامی؛ سالروز اعلام انقلاب فرهنگی؛ روز زمین پاک" },
+                    { date: "1405/02/03", title: "تجلیل از امامزادگان و بقاع متبرکه؛ بزرگداشت شیخ بهایی؛ روز معماری؛ شهادت امیر سپهبد قرنی" },
+                    { date: "1405/02/04", title: "بزرگداشت حضرت احمد بن موسی شاهچراغ (ع)" },
+                    { date: "1405/02/05", title: "شکست حمله نظامی آمریکا به ایران در طبس" },
+                    { date: "1405/02/07", title: "روز ایمنی حمل و نقل" },
+                    { date: "1405/02/09", title: "ولادت امام رضا (ع)؛ روز شوراها؛ روز روانشناس و مشاور" },
+                    { date: "1405/02/10", title: "روز ملی خلیج فارس؛ آغاز عملیات بیت‌المقدس" },
+                    { date: "1405/02/11", title: "روز جهانی کار و کارگر" },
+                    { date: "1405/02/12", title: "شهادت استاد مرتضی مطهری؛ روز معلم" },
+                    { date: "1405/02/15", title: "بزرگداشت شیخ صدوق؛ روز صنعت بتن آماده؛ روز صنعت تهویه مطبوع؛ روز جهانی ماما" },
+                    { date: "1405/02/18", title: "روز بیماری‌های خاص و صعب‌العلاج؛ روز جهانی صلیب سرخ و هلال احمر" },
+                    { date: "1405/02/19", title: "بزرگداشت شیخ کلینی؛ روز اسناد ملی و میراث مکتوب" },
+                    { date: "1405/02/20", title: "روز گل محمدی و گلاب" },
+                    { date: "1405/02/22", title: "روز مشاغل خانگی و تولید خانواده‌محور" },
+                    { date: "1405/02/24", title: "لغو امتیاز تنباکو به فتوای آیت‌الله میرزا حسن شیرازی" },
+                    { date: "1405/02/25", title: "بزرگداشت حکیم ابوالقاسم فردوسی؛ روز پاسداشت زبان فارسی" },
+                    { date: "1405/02/27", title: "شهادت امام محمد تقی (ع)؛ روز ارتباطات و روابط عمومی" },
+                    { date: "1405/02/28", title: "سالروز ازدواج حضرت علی (ع) و حضرت فاطمه (س)؛ روز ازدواج؛ بزرگداشت حکیم عمر خیام؛ روز جهانی موزه و میراث فرهنگی" },
+                    { date: "1405/02/30", title: "روز ملی جمعیت؛ روز شهدای خدمت" },
+                    { date: "1405/02/31", title: "روز اهدای عضو، اهدای زندگی؛ روز بوم‌گردی" },
+
+                    { date: "1405/03/01", title: "روز بهره‌وری و بهینه‌سازی مصرف؛ بزرگداشت ملاصدرا" },
+                    { date: "1405/03/02", title: "شهادت زائران خانه خدا به دست مأموران آل سعود" },
+                    { date: "1405/03/03", title: "شهادت امام محمد باقر (ع)؛ فتح خرمشهر در عملیات بیت‌المقدس؛ روز مقاومت، ایثار و پیروزی" },
+                    { date: "1405/03/04", title: "روز دزفول؛ روز مقاومت و پایداری" },
+                    { date: "1405/03/05", title: "روز عرفه؛ روز نسیم مهر" },
+                    { date: "1405/03/06", title: "عید سعید قربان؛ آغاز دهه امامت و ولایت" },
+                    { date: "1405/03/07", title: "افتتاح اولین دوره مجلس شورای اسلامی؛ روز نقشه‌برداری" },
+                    { date: "1405/03/08", title: "روز مشاور املاک" },
+                    { date: "1405/03/10", title: "روز جهانی بدون دخانیات" },
+                    { date: "1405/03/11", title: "ولادت امام علی النقی الهادی (ع)" },
+                    { date: "1405/03/14", title: "عید سعید غدیر خم؛ رحلت امام خمینی؛ انتخاب آیت‌الله خامنه‌ای به رهبری" },
+                    { date: "1405/03/15", title: "قیام خونین ۱۵ خرداد؛ روز جهانی محیط زیست" },
+                    { date: "1405/03/16", title: "ولادت امام موسی کاظم (ع)" },
+                    { date: "1405/03/20", title: "مباهله پیامبر اسلام (ص)؛ روز صنایع دستی؛ روز ملی فرش؛ شهادت آیت‌الله سعیدی" },
+                    { date: "1405/03/21", title: "روز خانواده و تکریم بازنشستگان" },
+                    { date: "1405/03/23", title: "روز شهدای اقتدار و اتحاد ملی" },
+                    { date: "1405/03/26", title: "آغاز سال ۱۴۴۸ هجری قمری؛ بزرگداشت محتشم کاشانی؛ روز شعر و ادبیات آیینی" },
+                    { date: "1405/03/27", title: "روز امر به معروف و نهی از منکر؛ روز جهاد کشاورزی؛ تشکیل جهاد سازندگی؛ روز جهانی بیابان‌زدایی" },
+                    { date: "1405/03/29", title: "درگذشت دکتر علی شریعتی" },
+                    { date: "1405/03/30", title: "شهادت زائران حرم رضوی؛ روز صنعت موتورسیکلت" },
+                    { date: "1405/03/31", title: "شهادت دکتر مصطفی چمران؛ روز بسیج استادان" },
+
+                    { date: "1405/04/01", title: "روز تبلیغ و اطلاع‌رسانی دینی؛ تأسیس سازمان تبلیغات اسلامی؛ روز اصناف" },
+                    { date: "1405/04/03", title: "تاسوعای حسینی" },
+                    { date: "1405/04/04", title: "عاشورای حسینی" },
+                    { date: "1405/04/05", title: "تجلیل از اسرا و مفقودان؛ روز صنعت ابزارآلات؛ روز جهانی مبارزه با مواد مخدر" },
+                    { date: "1405/04/06", title: "شهادت امام زین‌العابدین (ع)؛ روز عینک‌سازی و بینایی‌سنجی" },
+                    { date: "1405/04/07", title: "شهادت آیت‌الله دکتر بهشتی؛ روز قوه قضاییه؛ بمباران شیمیایی شهر سردشت" },
+                    { date: "1405/04/08", title: "روز مبارزه با سلاح‌های شیمیایی و میکروبی" },
+                    { date: "1405/04/10", title: "روز صنعت و معدن؛ روز دیپلماسی فرهنگی و تعامل با جهان؛ آزادسازی شهر مهران؛ بزرگداشت صائب تبریزی" },
+                    { date: "1405/04/11", title: "شهادت آیت‌الله صدوقی" },
+                    { date: "1405/04/12", title: "حمله ناوگان آمریکا به هواپیمای مسافربری جمهوری اسلامی ایران؛ روز افشای حقوق بشر آمریکایی؛ بزرگداشت علامه امینی؛ حمایت از تولید ملی و مبارزه با قاچاق کالا" },
+                    { date: "1405/04/14", title: "روز قلم؛ روز شهرداری و دهیاری" },
+                    { date: "1405/04/16", title: "روز مالیات" },
+                    { date: "1405/04/18", title: "روز ادبیات کودکان و نوجوانان؛ کشف توطئه آمریکایی در پایگاه هوایی شهید نوژه؛ روز صنعت قیر و آسفالت" },
+                    { date: "1405/04/19", title: "شهادت امام زین‌العابدین (ع) به روایتی" },
+                    { date: "1405/04/21", title: "روز عفاف و حجاب" },
+                    { date: "1405/04/22", title: "بزرگداشت خوارزمی؛ روز فناوری اطلاعات" },
+                    { date: "1405/04/23", title: "روز گفت‌وگو و تعامل سازنده با جهان؛ گشایش نخستین مجلس خبرگان رهبری" },
+                    { date: "1405/04/25", title: "روز بهزیستی و تأمین اجتماعی" },
+                    { date: "1405/04/26", title: "تأسیس نهاد شورای نگهبان" },
+                    { date: "1405/04/27", title: "ولادت امام محمدباقر (ع) به روایتی؛ اعلام پذیرش قطعنامه ۵۹۸ شورای امنیت از سوی ایران" },
+                    { date: "1405/04/30", title: "بزرگداشت آیت‌الله کاشانی؛ روز خلبان" },
+                    { date: "1405/04/31", title: "شهادت امام حسن مجتبی (ع) به روایتی؛ بزرگداشت سلمان فارسی" },
+
+                    { date: "1405/05/04", title: "بزرگداشت شیخ صفی‌الدین اردبیلی" },
+                    { date: "1405/05/05", title: "سالروز عملیات افتخارآفرین مرصاد" },
+                    { date: "1405/05/06", title: "روز کارآفرینی و آموزش‌های فنی و حرفه‌ای" },
+                    { date: "1405/05/08", title: "بزرگداشت شیخ شهاب‌الدین سهروردی؛ روز زنجان" },
+                    { date: "1405/05/09", title: "روز اهدای خون" },
+                    { date: "1405/05/10", title: "روز جهانی شیر مادر" },
+                    { date: "1405/05/13", title: "اربعین حسینی" },
+                    { date: "1405/05/14", title: "صدور فرمان مشروطیت؛ روز حقوق بشر اسلامی و کرامت انسانی" },
+                    { date: "1405/05/15", title: "شهادت امیر سرلشکر خلبان عباس بابایی؛ بمباران اتمی هیروشیما" },
+                    { date: "1405/05/16", title: "تشکیل جهاد دانشگاهی" },
+                    { date: "1405/05/17", title: "روز خبرنگار؛ سالروز شهادت محمود صارمی" },
+                    { date: "1405/05/18", title: "بزرگداشت شهدای مدافع حرم" },
+                    { date: "1405/05/20", title: "روز وقف" },
+                    { date: "1405/05/21", title: "رحلت رسول اکرم (ص)؛ شهادت امام حسن مجتبی (ع)؛ روز حمایت از صنایع کوچک" },
+                    { date: "1405/05/22", title: "شهادت امام رضا (ع)؛ روز تشکل‌ها و مشارکت‌های اجتماعی" },
+                    { date: "1405/05/23", title: "هجرت حضرت رسول اکرم (ص) از مکه به مدینه؛ روز مقاومت اسلامی" },
+                    { date: "1405/05/26", title: "آغاز بازگشت آزادگان به میهن اسلامی" },
+                    { date: "1405/05/28", title: "کودتای آمریکا برای بازگرداندن شاه؛ گشایش مجلس خبرگان" },
+                    { date: "1405/05/30", title: "شهادت امام حسن عسکری (ع)؛ آغاز امامت حضرت ولیعصر (عج)؛ بزرگداشت علامه مجلسی؛ روز جهانی مسجد" },
+                    { date: "1405/05/31", title: "روز صنعت دفاعی؛ روز عسل" },
+
+                    { date: "1405/06/01", title: "بزرگداشت ابوعلی سینا؛ روز پزشک؛ روز همدان" },
+                    { date: "1405/06/02", title: "آغاز هفته دولت؛ شهادت سید علی اندرزگو" },
+                    { date: "1405/06/03", title: "ولادت حضرت رسول اکرم (ص) به روایت اهل سنت؛ آغاز هفته وحدت؛ اشغال ایران توسط متفقین" },
+                    { date: "1405/06/04", title: "روز کارمند" },
+                    { date: "1405/06/05", title: "روز سیستان و بلوچستان؛ بزرگداشت محمدبن زکریای رازی؛ روز داروسازی؛ روز کشتی" },
+                    { date: "1405/06/08", title: "ولادت حضرت رسول اکرم (ص)؛ ولادت امام جعفر صادق (ع)؛ روز اخلاق و مهرورزی؛ روز مبارزه با تروریسم؛ شهادت شهیدان رجایی و باهنر" },
+                    { date: "1405/06/10", title: "روز بانکداری اسلامی؛ سالروز تصویب قانون عملیات بانکی بدون ربا؛ روز تشکیل قرارگاه پدافند هوایی خاتم‌الانبیا" },
+                    { date: "1405/06/11", title: "روز صنعت چاپ" },
+                    { date: "1405/06/12", title: "روز مبارزه با استعمار انگلیس؛ شهادت رئیسعلی دلواری؛ روز بهورز" },
+                    { date: "1405/06/13", title: "روز تعاون؛ بزرگداشت ابوریحان بیرونی؛ روز مردم‌شناسی؛ روز علوم پایه؛ روز حرکت‌های جهادی و امداد مردمی" },
+                    { date: "1405/06/14", title: "روز قم؛ شهادت آیت‌الله قدوسی و سرتیپ وحید دستجردی" },
+                    { date: "1405/06/17", title: "قیام ۱۷ شهریور" },
+                    { date: "1405/06/19", title: "وفات آیت‌الله سید محمود طالقانی" },
+                    { date: "1405/06/20", title: "شهادت آیت‌الله مدنی" },
+                    { date: "1405/06/21", title: "روز سینما" },
+                    { date: "1405/06/25", title: "ولادت حضرت عبدالعظیم حسنی (ع)؛ روز صنعت کفش و چرم؛ روز خرما" },
+                    { date: "1405/06/26", title: "روز فوریت‌های پزشکی (اورژانس)" },
+                    { date: "1405/06/27", title: "روز شعر و ادب فارسی؛ بزرگداشت استاد شهریار" },
+                    { date: "1405/06/29", title: "ولادت امام حسن عسکری (ع)" },
+                    { date: "1405/06/31", title: "وفات حضرت معصومه (س)؛ آغاز جنگ تحمیلی؛ آغاز هفته دفاع مقدس" },
+
+                    { date: "1405/07/01", title: "روز پرچم" },
+                    { date: "1405/07/02", title: "بزرگداشت شهدای منا" },
+                    { date: "1405/07/04", title: "روز سرباز" },
+                    { date: "1405/07/05", title: "روز گردشگری؛ شکست حصر آبادان؛ روز جهانی جهانگردی" },
+                    { date: "1405/07/07", title: "بزرگداشت فرماندهان شهید دفاع مقدس؛ روز آتش‌نشانی و ایمنی؛ بزرگداشت شمس" },
+                    { date: "1405/07/08", title: "بزرگداشت مولوی؛ روز جهانی دریانوردی؛ روز جهانی ناشنوایان" },
+                    { date: "1405/07/09", title: "روز همبستگی و همدردی با کودکان و نوجوانان فلسطینی؛ روز جهانی سالمندان" },
+                    { date: "1405/07/10", title: "روز نخبگان" },
+                    { date: "1405/07/13", title: "هجرت امام خمینی از عراق به پاریس؛ روز نیروی انتظامی" },
+                    { date: "1405/07/14", title: "روز دامپزشکی" },
+                    { date: "1405/07/15", title: "روز روستا و عشایر؛ روز جهانی حماسه فلسطین" },
+                    { date: "1405/07/16", title: "روز جهانی کودک" },
+                    { date: "1405/07/17", title: "روز جهانی پست" },
+                    { date: "1405/07/20", title: "بزرگداشت حافظ" },
+                    { date: "1405/07/22", title: "روز جهانی استاندارد" },
+                    { date: "1405/07/23", title: "شهادت آیت‌الله اشرفی اصفهانی؛ روز جهانی نابینایان (عصای سفید)" },
+                    { date: "1405/07/24", title: "ولادت حضرت زینب (س)؛ روز پرستار؛ روز ملی پارالمپیک؛ روز پیوند اولیا و مربیان؛ روز جهانی غذا" },
+                    { date: "1405/07/26", title: "روز تربیت بدنی و ورزش" },
+                    { date: "1405/07/29", title: "روز صادرات" },
+
+                    { date: "1405/08/01", title: "بزرگداشت ابوالفضل بیهقی؛ شهادت آیت‌الله سید مصطفی خمینی؛ روز آمار و برنامه‌ریزی؛ روز صنعت ساختمان" },
+                    { date: "1405/08/02", title: "شهادت حضرت فاطمه زهرا (س) به روایتی" },
+                    { date: "1405/08/04", title: "اعتراض امام خمینی علیه پذیرش کاپیتولاسیون" },
+                    { date: "1405/08/05", title: "روز زعفران" },
+                    { date: "1405/08/07", title: "روز انار" },
+                    { date: "1405/08/08", title: "شهادت محمدحسین فهمیده؛ روز نوجوان و بسیج دانش‌آموزی؛ روز پدافند غیرعامل؛ روز محیط‌بان" },
+                    { date: "1405/08/10", title: "شهادت آیت‌الله قاضی طباطبایی" },
+                    { date: "1405/08/13", title: "تسخیر سفارت آمریکا؛ روز ملی مبارزه با استکبار جهانی؛ روز دانش‌آموز؛ تبعید امام خمینی به ترکیه" },
+                    { date: "1405/08/14", title: "روز فرهنگ عمومی؛ روز مازندران" },
+                    { date: "1405/08/18", title: "روز کیفیت" },
+                    { date: "1405/08/19", title: "روز جهانی علم در خدمت صلح و توسعه" },
+                    { date: "1405/08/21", title: "روز هوافضا" },
+                    { date: "1405/08/22", title: "شهادت حضرت فاطمه زهرا (س)" },
+                    { date: "1405/08/24", title: "روز کتاب، کتابخوانی و کتابدار؛ بزرگداشت آیت‌الله سید محمدحسین طباطبایی" },
+                    { date: "1405/08/25", title: "روز صنعت نوشت‌افزار؛ روز اصفهان" },
+                    { date: "1405/08/26", title: "سالروز آزادسازی سوسنگرد" },
+                    { date: "1405/08/30", title: "روز حکمت و فلسفه؛ بزرگداشت ابونصر فارابی؛ روز قهرمان ملی" },
+
+                    { date: "1405/09/01", title: "روز صنعت سرب و روی" },
+                    { date: "1405/09/02", title: "سالروز وفات حضرت ام‌البنین (س)؛ روز تکریم مادران و همسران شهدا" },
+                    { date: "1405/09/04", title: "روز زیتون" },
+                    { date: "1405/09/05", title: "روز بسیج مستضعفان؛ سالروز قیام مردم گرگان" },
+                    { date: "1405/09/07", title: "روز نیروی دریایی؛ روز نوآوری و فناوری ایران‌ساخت" },
+                    { date: "1405/09/09", title: "ولادت حضرت فاطمه زهرا (س)؛ روز زن؛ بزرگداشت شیخ مفید؛ روز جزایر سه‌گانه خلیج فارس" },
+                    { date: "1405/09/10", title: "شهادت آیت‌الله سید حسن مدرس؛ روز مجلس؛ روز جهانی مبارزه با ایدز" },
+                    { date: "1405/09/11", title: "شهادت میرزا کوچک خان جنگلی" },
+                    { date: "1405/09/12", title: "روز قانون اساسی جمهوری اسلامی ایران؛ روز جهانی معلولین" },
+                    { date: "1405/09/13", title: "روز بیمه" },
+                    { date: "1405/09/15", title: "روز حسابدار" },
+                    { date: "1405/09/16", title: "روز دانشجو؛ روز جهانی هواپیمایی" },
+                    { date: "1405/09/18", title: "معرفی عراق به عنوان مسئول و آغازگر جنگ از سوی سازمان ملل؛ روز سد و نیروگاه برق‌آبی" },
+                    { date: "1405/09/19", title: "تشکیل شورای عالی انقلاب فرهنگی" },
+                    { date: "1405/09/20", title: "ولادت امام محمد باقر (ع)؛ شهادت آیت‌الله دستغیب" },
+                    { date: "1405/09/22", title: "شهادت امام علی النقی الهادی (ع)؛ روز صنعت مس" },
+                    { date: "1405/09/25", title: "روز پژوهش" },
+                    { date: "1405/09/26", title: "روز حمل و نقل و رانندگان" },
+                    { date: "1405/09/27", title: "شهادت آیت‌الله دکتر محمد مفتح؛ روز وحدت حوزه و دانشگاه؛ روز جهان عاری از خشونت و افراطی‌گری" },
+                    { date: "1405/09/29", title: "ولادت امام محمد تقی (ع)؛ تجلیل از شهید تندگویان" },
+                    { date: "1405/09/30", title: "شب یلدا؛ روز ترویج فرهنگ میهمانی و پیوند با خویشان" },
+
+                    { date: "1405/10/01", title: "روز آرایشگر" },
+                    { date: "1405/10/02", title: "ولادت امام علی (ع)؛ روز پدر؛ آغاز ایام‌البیض (اعتکاف)" },
+                    { date: "1405/10/03", title: "روز ثبت احوال" },
+                    { date: "1405/10/04", title: "وفات حضرت زینب (س)؛ بزرگداشت رودکی؛ ولادت حضرت عیسی مسیح (ع)" },
+                    { date: "1405/10/05", title: "روز ایمنی در برابر زلزله و کاهش اثرات بلایای طبیعی" },
+                    { date: "1405/10/06", title: "روز دفاتر اسناد رسمی" },
+                    { date: "1405/10/07", title: "تشکیل نهضت سوادآموزی؛ شهادت آیت‌الله حسین غفاری" },
+                    { date: "1405/10/08", title: "روز صنعت پتروشیمی؛ روز صنعت سیمان" },
+                    { date: "1405/10/09", title: "روز بصیرت" },
+                    { date: "1405/10/11", title: "آغاز سال ۲۰۲۷ میلادی" },
+                    { date: "1405/10/12", title: "روز علوم انسانی اسلامی" },
+                    { date: "1405/10/13", title: "روز جهانی مقاومت؛ شهادت سردار سپهبد قاسم سلیمانی" },
+                    { date: "1405/10/14", title: "شهادت امام موسی کاظم (ع)" },
+                    { date: "1405/10/16", title: "مبعث حضرت رسول اکرم (ص)؛ روز شهدای دانشجو" },
+                    { date: "1405/10/17", title: "بزرگداشت خواجوی کرمانی؛ روز کرمان" },
+                    { date: "1405/10/19", title: "قیام خونین مردم قم" },
+                    { date: "1405/10/20", title: "شهادت میرزا تقی خان امیرکبیر؛ روز قناد و صنعت شیرینی و شکلات" },
+                    { date: "1405/10/22", title: "ولادت امام حسین (ع)؛ روز پاسدار؛ تشکیل شورای انقلاب" },
+                    { date: "1405/10/23", title: "ولادت حضرت ابوالفضل العباس (ع)؛ روز جانباز" },
+                    { date: "1405/10/24", title: "ولادت امام زین‌العابدین (ع)؛ روز صحیفه سجادیه" },
+                    { date: "1405/10/27", title: "شهادت نواب صفوی، طهماسبی، برادران واحدی و ذوالقدر" },
+                    { date: "1405/10/29", title: "روز معاینه فنی خودرو" },
+                    { date: "1405/10/30", title: "ولادت حضرت علی‌اکبر (ع)؛ روز جوان" },
+
+                    { date: "1405/11/01", title: "روز بزرگداشت خاقانی شروانی" },
+                    { date: "1405/11/04", title: "ولادت حضرت قائم (عج)؛ روز جهانی مستضعفان؛ روز سربازان گمنام امام زمان" },
+                    { date: "1405/11/06", title: "سالروز حماسه مردم آمل؛ روز آواها و نواهای ایرانی؛ بزرگداشت صفی‌الدین ارموی؛ روز جهانی گمرک" },
+                    { date: "1405/11/11", title: "روز ویراستار" },
+                    { date: "1405/11/12", title: "بازگشت امام خمینی به ایران؛ آغاز دهه فجر انقلاب اسلامی" },
+                    { date: "1405/11/14", title: "روز فناوری فضایی" },
+                    { date: "1405/11/19", title: "روز نیروی هوایی" },
+                    { date: "1405/11/20", title: "روز چهارمحال و بختیاری" },
+                    { date: "1405/11/21", title: "شکسته شدن حکومت نظامی به فرمان امام خمینی" },
+                    { date: "1405/11/22", title: "پیروزی انقلاب اسلامی ایران" },
+                    { date: "1405/11/28", title: "وفات حضرت خدیجه (س)" },
+                    { date: "1405/11/29", title: "قیام مردم تبریز؛ روز اقتصاد مقاومتی و کارآفرینی" },
+
+                    { date: "1405/12/03", title: "ولادت امام حسن مجتبی (ع)؛ روز اکرام" },
+                    { date: "1405/12/05", title: "بزرگداشت خواجه نصیرالدین طوسی؛ روز مهندسی" },
+                    { date: "1405/12/06", title: "شب قدر" },
+                    { date: "1405/12/07", title: "ضربت خوردن حضرت علی (ع)؛ روز نهج‌البلاغه" },
+                    { date: "1405/12/08", title: "شب قدر؛ روز حمایت از بیماران نادر؛ روز امور تربیتی و تربیت اسلامی؛ بزرگداشت حکیم هادی سبزواری" },
+                    { date: "1405/12/09", title: "شهادت حضرت علی (ع)؛ روز حمایت از حقوق مصرف‌کنندگان" },
+                    { date: "1405/12/10", title: "شب قدر؛ روز بازاریاب و مدیر فروش" },
+                    { date: "1405/12/14", title: "روز جهانی قدس؛ روز احسان و نیکوکاری؛ روز ترویج فرهنگ قرض‌الحسنه" },
+                    { date: "1405/12/15", title: "روز درختکاری؛ روز آموزش همگانی حفظ محیط زیست" },
+                    { date: "1405/12/16", title: "روز کارشناس و متخصص تغذیه" },
+                    { date: "1405/12/18", title: "بزرگداشت سید جمال‌الدین اسدآبادی؛ تأسیس کانون‌های فرهنگی هنری مساجد کشور؛ روز بوشهر" },
+                    { date: "1405/12/19", title: "عید سعید فطر" },
+                    { date: "1405/12/20", title: "تعطیل به مناسبت عید سعید فطر؛ روز راهیان نور" },
+                    { date: "1405/12/21", title: "بزرگداشت نظامی گنجوی؛ روز خادمان آرامستان" },
+                    { date: "1405/12/22", title: "روز بزرگداشت شهدا؛ تأسیس بنیاد شهید انقلاب اسلامی" },
+                    { date: "1405/12/23", title: "روز صنعت طلا، جواهر، نقره و گوهرسنگ‌ها" },
+                    { date: "1405/12/25", title: "بزرگداشت پروین اعتصامی؛ بمباران شیمیایی حلبچه؛ روز تکریم همسایگان" },
+                    { date: "1405/12/26", title: "آخرین چهارشنبه سال" },
+                    { date: "1405/12/27", title: "آخرین پنجشنبه سال" },
+                    { date: "1405/12/29", title: "روز ملی شدن صنعت نفت ایران" }
+                ]
+            }
+        };
+
+
+        /* ============================================================
+           ثابت‌ها و ابزارهای عمومی
+           ============================================================ */
+
+        const JALALI_MONTHS = [
+            "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+            "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"
+        ];
+
+        const WEEKDAYS = [
+            "شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"
+        ];
+
+        const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+        function toFaDigits(value) {
+            return String(value).replace(/\d/g, d => FA_DIGITS[d]);
+        }
+
+        function pad2(value) {
+            return String(value).padStart(2, "0");
+        }
+
+        function formatJalaliDate(jy, jm, jd) {
+            return `${jy}/${pad2(jm)}/${pad2(jd)}`;
+        }
+
+        function formatJalaliDateFa(jy, jm, jd) {
+            return `${toFaDigits(jy)}/${toFaDigits(pad2(jm))}/${toFaDigits(pad2(jd))}`;
+        }
+
+        function uniqueTexts(items) {
+            return [...new Set(items.filter(Boolean).map(item => String(item).trim()).filter(Boolean))];
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+
+        /* ============================================================
+           توابع معتبر تقویم جلالی
+           پیاده‌سازی مستقل بر مبنای الگوریتم شناخته‌شده محاسبه JDN/Jalaali.
+           ============================================================ */
+
+        function div(a, b) {
+            return Math.trunc(a / b);
+        }
+
+        function mod(a, b) {
+            return a - Math.trunc(a / b) * b;
+        }
+
+        function jalCal(jy, withoutLeap) {
+            const breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+            const bl = breaks.length;
+            const gy = jy + 621;
+            let leapJ = -14;
+            let jp = breaks[0];
+            let jm;
+            let jump = 0;
+            let n;
+            let i;
+
+            if (jy < jp || jy >= breaks[bl - 1]) {
+                throw new Error(`سال جلالی ${jy} خارج از محدوده الگوریتم است.`);
+            }
+
+            for (i = 1; i < bl; i += 1) {
+                jm = breaks[i];
+                jump = jm - jp;
+                if (jy < jm) break;
+                leapJ += div(jump, 33) * 8 + div(mod(jump, 33), 4);
+                jp = jm;
+            }
+
+            n = jy - jp;
+            leapJ += div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+
+            if (mod(jump, 33) === 4 && jump - n === 4) {
+                leapJ += 1;
+            }
+
+            const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+            const march = 20 + leapJ - leapG;
+
+            if (withoutLeap) {
+                return { gy, march };
+            }
+
+            if (jump - n < 6) {
+                n = n - jump + div(jump + 4, 33) * 33;
+            }
+
+            let leap = mod(mod(n + 1, 33) - 1, 4);
+            if (leap === -1) leap = 4;
+
+            return { leap, gy, march };
+        }
+
+        function g2d(gy, gm, gd) {
+            let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+                + div(153 * mod(gm + 9, 12) + 2, 5)
+                + gd - 34840408;
+            d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+            return d;
+        }
+
+        function d2g(jdn) {
+            let j = 4 * jdn + 139361631;
+            j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+            const i = div(mod(j, 1461), 4) * 5 + 308;
+            const gd = div(mod(i, 153), 5) + 1;
+            const gm = mod(div(i, 153), 12) + 1;
+            const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+            return { gy, gm, gd };
+        }
+
+        function j2d(jy, jm, jd) {
+            const r = jalCal(jy, true);
+            return g2d(r.gy, 3, r.march)
+                + (jm - 1) * 31
+                - div(jm, 7) * (jm - 7)
+                + jd - 1;
+        }
+
+        function d2j(jdn) {
+            const g = d2g(jdn);
+            let jy = g.gy - 621;
+            const r = jalCal(jy, false);
+            const jdn1f = g2d(g.gy, 3, r.march);
+            let k = jdn - jdn1f;
+
+            if (k >= 0) {
+                if (k <= 185) {
+                    return {
+                        jy,
+                        jm: 1 + div(k, 31),
+                        jd: mod(k, 31) + 1
+                    };
+                }
+                k -= 186;
+            } else {
+                jy -= 1;
+                k += 179;
+                if (r.leap === 1) k += 1;
+            }
+
+            return {
+                jy,
+                jm: 7 + div(k, 30),
+                jd: mod(k, 30) + 1
+            };
+        }
+
+        function isLeapJalaliYear(jy) {
+            return jalCal(jy, false).leap === 0;
+        }
+
+        function jalaliMonthLength(jy, jm) {
+            if (jm >= 1 && jm <= 6) return 31;
+            if (jm >= 7 && jm <= 11) return 30;
+            if (jm === 12) return isLeapJalaliYear(jy) ? 30 : 29;
+            return 0;
+        }
+
+        function isValidJalaliDate(jy, jm, jd) {
+            if (!Number.isInteger(jy) || !Number.isInteger(jm) || !Number.isInteger(jd)) return false;
+            if (jy < -61 || jy > 3177) return false;
+            if (jm < 1 || jm > 12) return false;
+            return jd >= 1 && jd <= jalaliMonthLength(jy, jm);
+        }
+
+        function weekdayIndex(jy, jm, jd) {
+            // خروجی: 0 شنبه ... 6 جمعه
+            return mod(j2d(jy, jm, jd) + 2, 7);
+        }
+
+        function dayOfYear(jy, jm, jd) {
+            if (jm <= 6) return (jm - 1) * 31 + jd;
+            return 186 + (jm - 7) * 30 + jd;
+        }
+
+        function jalaliWeekNumber(jy, jm, jd) {
+            const firstDayIndex = weekdayIndex(jy, 1, 1);
+            const doy = dayOfYear(jy, jm, jd);
+            return Math.floor((doy - 1 + firstDayIndex) / 7) + 1;
+        }
+
+        function getTodayJalali() {
+            const now = new Date();
+            return d2j(g2d(now.getFullYear(), now.getMonth() + 1, now.getDate()));
+        }
+
+        function addJalaliDays(jy, jm, jd, days) {
+            return d2j(j2d(jy, jm, jd) + days);
+        }
+
+
+        /* ============================================================
+           اعتبارسنجی تنظیمات و Datasetها
+           ============================================================ */
+
+        function parseConfiguredDate(dateText, contextLabel) {
+            const text = String(dateText || "").trim();
+            const match = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(text);
+
+            if (!match) {
+                console.warn(`${contextLabel}: تاریخ «${text}» باید با فرمت YYYY/MM/DD وارد شود و نادیده گرفته شد.`);
+                return null;
+            }
+
+            const jy = Number(match[1]);
+            const jm = Number(match[2]);
+            const jd = Number(match[3]);
+
+            if (!isValidJalaliDate(jy, jm, jd)) {
+                console.warn(`${contextLabel}: تاریخ ${text} معتبر نیست و نادیده گرفته شد.`);
+                return null;
+            }
+
+            return { jy, jm, jd, key: formatJalaliDate(jy, jm, jd) };
+        }
+
+        function normalizeRecords(records, contextLabel) {
+            const map = new Map();
+            if (!Array.isArray(records)) {
+                console.warn(`${contextLabel}: مقدار تنظیمات باید Array باشد. بخش مربوطه نادیده گرفته شد.`);
+                return map;
+            }
+
+            records.forEach((record, index) => {
+                if (!record || typeof record !== "object") {
+                    console.warn(`${contextLabel} ردیف ${index + 1}: ساختار رکورد معتبر نیست و نادیده گرفته شد.`);
+                    return;
+                }
+
+                const parsed = parseConfiguredDate(record.date, `${contextLabel} ردیف ${index + 1}`);
+                if (!parsed) return;
+
+                const title = String(record.title || "").trim();
+                const current = map.get(parsed.key) || [];
+                current.push(title || contextLabel);
+                map.set(parsed.key, uniqueTexts(current));
+            });
+
+            return map;
+        }
+
+        function normalizeWeeklyHolidays(values) {
+            if (!Array.isArray(values)) {
+                console.warn("weeklyHolidays باید Array باشد. مقدار پیش‌فرض جمعه استفاده شد.");
+                return new Set([6]);
+            }
+
+            const valid = new Set();
+            values.forEach(value => {
+                const num = Number(value);
+                if (Number.isInteger(num) && num >= 0 && num <= 6) {
+                    valid.add(num);
+                } else {
+                    console.warn(`شماره روز هفته «${value}» معتبر نیست و نادیده گرفته شد.`);
+                }
+            });
+            return valid;
+        }
+
+        function normalizeThursdayShiftSchedule(rawSchedule) {
+            if (!rawSchedule || typeof rawSchedule !== "object" || rawSchedule.enabled === false) {
+                return null;
+            }
+
+            const parsed = parseConfiguredDate(rawSchedule.startDate, "برنامه شیفت پنجشنبه");
+            if (!parsed) return null;
+
+            return j2d(parsed.jy, parsed.jm, parsed.jd);
+        }
+
+        const NORMALIZED_CONFIG = {
+            weeklyHolidays: normalizeWeeklyHolidays(COMPANY_CALENDAR_CONFIG.weeklyHolidays),
+            companyHolidays: normalizeRecords(COMPANY_CALENDAR_CONFIG.companyHolidays, "تعطیلی سازمان"),
+            workingExceptions: normalizeRecords(COMPANY_CALENDAR_CONFIG.workingExceptions, "روز کاری استثنایی"),
+            thursdayShiftStartJdn: normalizeThursdayShiftSchedule(COMPANY_CALENDAR_CONFIG.thursdayShiftSchedule)
+        };
+
+        const NORMALIZED_OFFICIAL_DATA = new Map();
+
+        Object.keys(OFFICIAL_CALENDAR_DATA).forEach(yearKey => {
+            const year = Number(yearKey);
+            const data = OFFICIAL_CALENDAR_DATA[yearKey];
+
+            if (!Number.isInteger(year) || !data || typeof data !== "object") {
+                console.warn(`Dataset رسمی سال «${yearKey}» معتبر نیست و نادیده گرفته شد.`);
+                return;
+            }
+
+            NORMALIZED_OFFICIAL_DATA.set(year, {
+                source: String(data.source || "").trim(),
+                holidays: normalizeRecords(data.holidays || [], `تعطیلات رسمی ${year}`),
+                events: normalizeRecords(data.events || [], `مناسبت‌های رسمی ${year}`)
+            });
+        });
+
+
+        /* ============================================================
+           منطق تقویم رسمی و کاری
+           ============================================================ */
+
+        function getOfficialInfo(dateKey, year) {
+            const dataset = NORMALIZED_OFFICIAL_DATA.get(year);
+            if (!dataset) {
+                return {
+                    hasDataset: false,
+                    holidayTitles: [],
+                    eventTitles: []
+                };
+            }
+
+            return {
+                hasDataset: true,
+                holidayTitles: dataset.holidays.get(dateKey) || [],
+                eventTitles: dataset.events.get(dateKey) || []
+            };
+        }
+
+        function getWorkInfo(dateKey, dayIndex, config = NORMALIZED_CONFIG) {
+            /*
+             * اولویت قطعی وضعیت تقویم کاری:
+             * 1) روز کاری استثنایی
+             * 2) تعطیلی موردی شرکت
+             * 3) تعطیلی هفتگی (جمعه)
+             * 4) قبل از شروع برنامه شیفت پنجشنبه: بدون وضعیت (undefined)
+             * 5) تعطیل شیفت پنجشنبه (یک هفته در میان از startDate)
+             * 6) روز کاری عادی
+             */
+            const workingExceptionTitles = config.workingExceptions.get(dateKey) || [];
+            if (workingExceptionTitles.length) {
+                return {
+                    isWorking: true,
+                    type: "workingException",
+                    titles: workingExceptionTitles,
+                    label: "روز کاری استثنایی"
+                };
+            }
+
+            const companyHolidayTitles = config.companyHolidays.get(dateKey) || [];
+            if (companyHolidayTitles.length) {
+                return {
+                    isWorking: false,
+                    type: "companyHoliday",
+                    titles: companyHolidayTitles,
+                    label: "تعطیل سازمان"
+                };
+            }
+
+            if (config.weeklyHolidays.has(dayIndex)) {
+                return {
+                    isWorking: false,
+                    type: "weeklyHoliday",
+                    titles: [`تعطیلی هفتگی (${WEEKDAYS[dayIndex]})`],
+                    label: "غیرکاری"
+                };
+            }
+
+            const shiftStartJdn = config.thursdayShiftStartJdn;
+            if (shiftStartJdn !== null && shiftStartJdn !== undefined) {
+                const match = /^(\d{4})\/(\d{2})\/(\d{2})$/.exec(dateKey);
+                const jdn = match ? j2d(Number(match[1]), Number(match[2]), Number(match[3])) : null;
+
+                if (jdn === null || jdn < shiftStartJdn) {
+                    return {
+                        isWorking: null,
+                        type: "undefined",
+                        titles: [],
+                        label: ""
+                    };
+                }
+
+                if (dayIndex === 5 && (jdn - shiftStartJdn) % 14 === 0) {
+                    return {
+                        isWorking: false,
+                        type: "shiftHoliday",
+                        titles: ["تعطیل شیفت (پنجشنبه)"],
+                        label: "تعطیل شیفت"
+                    };
+                }
+            }
+
+            return {
+                isWorking: true,
+                type: "normal",
+                titles: [],
+                label: "روز کاری"
+            };
+        }
+
+
+        /* ============================================================
+           State رابط کاربری
+           ============================================================ */
+
+        const todayJalali = getTodayJalali();
+
+        const YEAR_MIN = Number.isInteger(Number(COMPANY_CALENDAR_CONFIG.yearRange?.min))
+            ? Math.max(-60, Number(COMPANY_CALENDAR_CONFIG.yearRange.min))
+            : 1390;
+
+        const YEAR_MAX = Number.isInteger(Number(COMPANY_CALENDAR_CONFIG.yearRange?.max))
+            ? Math.min(3177, Number(COMPANY_CALENDAR_CONFIG.yearRange.max))
+            : 1420;
+
+        const safeYearMin = Math.min(YEAR_MIN, YEAR_MAX);
+        const safeYearMax = Math.max(YEAR_MIN, YEAR_MAX);
+
+        const state = {
+            mode: "official",
+            year: Math.min(Math.max(todayJalali.jy, safeYearMin), safeYearMax),
+            month: todayJalali.jm,
+            lastFocusedDateKey: null
+        };
+
+
+        /* ============================================================
+           مراجع DOM
+           ============================================================ */
+
+        const elements = {
+            card: document.getElementById("calendarCard"),
+            officialModeButton: document.getElementById("officialModeButton"),
+            workModeButton: document.getElementById("workModeButton"),
+            modeSummaryTitle: document.getElementById("modeSummaryTitle"),
+            modeSummaryHint: document.getElementById("modeSummaryHint"),
+            prevMonthButton: document.getElementById("prevMonthButton"),
+            nextMonthButton: document.getElementById("nextMonthButton"),
+            todayButton: document.getElementById("todayButton"),
+            monthSelect: document.getElementById("monthSelect"),
+            yearSelect: document.getElementById("yearSelect"),
+            periodTitle: document.getElementById("periodTitle"),
+            periodModeLabel: document.getElementById("periodModeLabel"),
+            datasetMessage: document.getElementById("datasetMessage"),
+            grid: document.getElementById("calendarGrid"),
+            legend: document.getElementById("legend"),
+            dayDetails: document.getElementById("dayDetails"),
+            dayDetailsTitle: document.getElementById("dayDetailsTitle"),
+            dayDetailsDate: document.getElementById("dayDetailsDate"),
+            dayDetailsBody: document.getElementById("dayDetailsBody"),
+            dayDetailsClose: document.getElementById("dayDetailsClose")
+        };
+
+
+        /* ============================================================
+           ساخت کنترل‌های ماه و سال
+           ============================================================ */
+
+        function buildSelectOptions() {
+            elements.monthSelect.innerHTML = JALALI_MONTHS.map((monthName, index) =>
+                `<option value="${index + 1}">${escapeHtml(monthName)}</option>`
+            ).join("");
+
+            let yearOptions = "";
+            for (let year = safeYearMin; year <= safeYearMax; year += 1) {
+                yearOptions += `<option value="${year}">${toFaDigits(year)}</option>`;
+            }
+            elements.yearSelect.innerHTML = yearOptions;
+        }
+
+
+        /* ============================================================
+           رندر تقویم
+           ============================================================ */
+
+        function getDayPresentation(jy, jm, jd) {
+            const dateKey = formatJalaliDate(jy, jm, jd);
+            const dayIndex = weekdayIndex(jy, jm, jd);
+            const isFriday = dayIndex === 6;
+            const isToday = jy === todayJalali.jy && jm === todayJalali.jm && jd === todayJalali.jd;
+            const officialInfo = getOfficialInfo(dateKey, jy);
+            const workInfo = getWorkInfo(dateKey, dayIndex);
+
+            if (state.mode === "official") {
+                const isOfficialHoliday = officialInfo.holidayTitles.length > 0;
+                const isOfficialEvent = officialInfo.eventTitles.length > 0;
+                const allTitles = uniqueTexts([
+                    ...officialInfo.holidayTitles,
+                    ...officialInfo.eventTitles
+                ]);
+
+                return {
+                    dateKey,
+                    dayIndex,
+                    isFriday,
+                    isToday,
+                    isSpecial: isFriday || isOfficialHoliday || isOfficialEvent,
+                    classes: [
+                        isFriday ? "is-friday" : "",
+                        isOfficialHoliday ? "is-official-holiday" : "",
+                        isOfficialEvent ? "is-official-event" : "",
+                        isToday ? "is-today" : ""
+                    ].filter(Boolean),
+                    eventText: allTitles[0] || "",
+                    statusLabel: isOfficialHoliday ? "تعطیل رسمی" : (isFriday ? "جمعه" : (isOfficialEvent ? "مناسبت رسمی" : "")),
+                    detailTitles: allTitles,
+                    detailType: isOfficialHoliday ? "officialHoliday" : (isFriday ? "friday" : (isOfficialEvent ? "officialEvent" : "normal")),
+                    ariaStatus: [
+                        isToday ? "امروز" : "",
+                        isOfficialHoliday ? "تعطیل رسمی" : "",
+                        isFriday ? "جمعه" : "",
+                        isOfficialEvent ? "دارای مناسبت رسمی" : ""
+                    ].filter(Boolean)
+                };
+            }
+
+            const typeClassMap = {
+                companyHoliday: "is-company-holiday",
+                weeklyHoliday: "is-weekly-holiday",
+                workingException: "is-working-exception",
+                shiftHoliday: "is-weekly-holiday"
+            };
+
+            const statusClass = typeClassMap[workInfo.type] || "";
+            const eventText = workInfo.titles[0] || "";
+
+            return {
+                dateKey,
+                dayIndex,
+                isFriday,
+                isToday,
+                isSpecial: (workInfo.type !== "normal" && workInfo.type !== "undefined") || isFriday,
+                classes: [
+                    statusClass,
+                    isFriday ? "is-friday" : "",
+                    isToday ? "is-today" : ""
+                ].filter(Boolean),
+                eventText,
+                statusLabel: workInfo.label,
+                detailTitles: workInfo.titles,
+                detailType: workInfo.type,
+                ariaStatus: [
+                    isToday ? "امروز" : "",
+                    workInfo.label
+                ].filter(Boolean)
+            };
+        }
+
+        function buildDayAriaLabel(jy, jm, jd, presentation) {
+            const parts = [
+                `${WEEKDAYS[presentation.dayIndex]} ${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]} ${toFaDigits(jy)}`,
+                ...presentation.ariaStatus,
+                ...presentation.detailTitles
+            ];
+            return uniqueTexts(parts).join("، ");
+        }
+
+        function renderGridHeader() {
+            return `
+                <div class="calendar-grid__row calendar-grid__row--header" role="row">
+                    <div class="week-header" role="columnheader">هفته</div>
+                    ${WEEKDAYS.map((name, index) => `
+                        <div class="weekday-header ${index === 6 ? "weekday-header--friday" : ""}" role="columnheader">${escapeHtml(name)}</div>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        function renderCalendar() {
+            state.month = Math.min(Math.max(state.month, 1), 12);
+            state.year = Math.min(Math.max(state.year, safeYearMin), safeYearMax);
+
+            const daysInMonth = jalaliMonthLength(state.year, state.month);
+            const firstWeekday = weekdayIndex(state.year, state.month, 1);
+            const rowCount = Math.ceil((firstWeekday + daysInMonth) / 7);
+
+            let html = renderGridHeader();
+
+            for (let row = 0; row < rowCount; row += 1) {
+                const rowStartSlot = row * 7;
+                const firstInMonthDay = Math.max(1, rowStartSlot - firstWeekday + 1);
+                const weekNumber = jalaliWeekNumber(state.year, state.month, Math.min(firstInMonthDay, daysInMonth));
+
+                html += `<div class="calendar-grid__row" role="row">`;
+                html += `
+                    <div class="week-cell" role="rowheader" aria-label="هفته ${toFaDigits(weekNumber)}">
+                        <span class="week-cell__number">${toFaDigits(weekNumber)}</span>
+                        <span class="week-cell__label">هفته</span>
+                    </div>
+                `;
+
+                for (let weekday = 0; weekday < 7; weekday += 1) {
+                    const slot = rowStartSlot + weekday;
+                    const day = slot - firstWeekday + 1;
+
+                    if (day < 1 || day > daysInMonth) {
+                        html += `<div class="day-cell--empty" role="gridcell" aria-hidden="true"></div>`;
+                        continue;
+                    }
+
+                    const presentation = getDayPresentation(state.year, state.month, day);
+                    const classes = ["day-cell", presentation.isSpecial ? "is-special" : "", ...presentation.classes]
+                        .filter(Boolean)
+                        .join(" ");
+                    const ariaLabel = buildDayAriaLabel(state.year, state.month, day, presentation);
+                    const titleText = uniqueTexts(presentation.detailTitles).join(" — ");
+
+                    html += `
+                        <button
+                            type="button"
+                            class="${classes}"
+                            role="gridcell"
+                            tabindex="-1"
+                            data-date="${presentation.dateKey}"
+                            data-year="${state.year}"
+                            data-month="${state.month}"
+                            data-day="${day}"
+                            aria-label="${escapeHtml(ariaLabel)}"
+                            ${presentation.isToday ? `aria-current="date"` : ""}
+                            ${titleText ? `title="${escapeHtml(titleText)}"` : ""}
+                        >
+                            <span class="day-cell__top">
+                                <span class="day-number">${toFaDigits(day)}</span>
+                                <span class="mode-dot" aria-hidden="true"></span>
+                            </span>
+                            ${presentation.eventText ? `<span class="day-cell__event">${escapeHtml(presentation.eventText)}</span>` : ""}
+                            ${presentation.statusLabel ? `<span class="day-cell__status">${escapeHtml(presentation.statusLabel)}</span>` : ""}
+                            ${presentation.isToday ? `<span class="today-badge">امروز</span>` : ""}
+                        </button>
+                    `;
+                }
+
+                html += `</div>`;
+            }
+
+            elements.grid.innerHTML = html;
+            updateRovingTabindex();
+            renderHeaderState();
+            renderLegend();
+        }
+
+        function updateRovingTabindex(preferredDateKey) {
+            const buttons = [...elements.grid.querySelectorAll(".day-cell[data-date]")];
+            if (!buttons.length) return;
+
+            buttons.forEach(button => button.tabIndex = -1);
+
+            const todayKey = formatJalaliDate(todayJalali.jy, todayJalali.jm, todayJalali.jd);
+            const preferred = preferredDateKey || state.lastFocusedDateKey;
+            const target = buttons.find(button => button.dataset.date === preferred)
+                || buttons.find(button => button.dataset.date === todayKey)
+                || buttons[0];
+
+            target.tabIndex = 0;
+        }
+
+        function renderHeaderState() {
+            elements.card.dataset.mode = state.mode;
+            elements.officialModeButton.setAttribute("aria-pressed", String(state.mode === "official"));
+            elements.workModeButton.setAttribute("aria-pressed", String(state.mode === "work"));
+            elements.monthSelect.value = String(state.month);
+            elements.yearSelect.value = String(state.year);
+            elements.periodTitle.textContent = `${JALALI_MONTHS[state.month - 1]} ${toFaDigits(state.year)}`;
+
+            if (state.mode === "official") {
+                elements.modeSummaryTitle.textContent = "تقویم رسمی";
+                elements.modeSummaryHint.textContent = "تعطیلات و مناسبت‌های رسمی تعریف‌شده برای سال انتخابی";
+                elements.periodModeLabel.textContent = "رسمی";
+
+                if (!NORMALIZED_OFFICIAL_DATA.has(state.year)) {
+                    elements.datasetMessage.textContent = "اطلاعات مناسبت‌های رسمی این سال در سامانه تعریف نشده است.";
+                } else {
+                    elements.datasetMessage.textContent = "";
+                }
+            } else {
+                elements.modeSummaryTitle.textContent = "تقویم کاری سازمان";
+                elements.modeSummaryHint.textContent = "روزهای کاری و غیرکاری بر اساس تنظیمات مرکزی فایل calendar.html";
+                elements.periodModeLabel.textContent = "کاری";
+
+                const shiftStartJdn = NORMALIZED_CONFIG.thursdayShiftStartJdn;
+                const lastDayJdn = j2d(state.year, state.month, jalaliMonthLength(state.year, state.month));
+                if (shiftStartJdn !== null && lastDayJdn < shiftStartJdn) {
+                    elements.datasetMessage.textContent = "برنامه شیفت پنجشنبه‌ها از ۸ مرداد ۱۴۰۵ اجرا می‌شود؛ برای این ماه وضعیت کاری/غیرکاری تعریف نشده است (به‌جز جمعه‌ها).";
+                } else {
+                    elements.datasetMessage.textContent = "";
+                }
+            }
+        }
+
+        function renderLegend() {
+            const common = `
+                <span class="legend-item"><span class="legend-swatch legend-swatch--today"></span>امروز</span>
+                <span class="legend-item"><span class="legend-swatch legend-swatch--week"></span>شماره هفته</span>
+            `;
+
+            if (state.mode === "official") {
+                elements.legend.innerHTML = `
+                    ${common}
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--workday"></span>روز عادی</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--friday"></span>جمعه</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--official"></span>تعطیل رسمی</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--event"></span>مناسبت رسمی</span>
+                `;
+            } else {
+                elements.legend.innerHTML = `
+                    ${common}
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--workday"></span>روز کاری</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--friday"></span>جمعه</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--company"></span>تعطیل سازمان / هفتگی</span>
+                    <span class="legend-item"><span class="legend-swatch legend-swatch--exception"></span>روز کاری استثنایی</span>
+                `;
+            }
+        }
+
+
+        /* ============================================================
+           جزئیات روز
+           ============================================================ */
+
+        function showDayDetails(jy, jm, jd) {
+            const presentation = getDayPresentation(jy, jm, jd);
+            const dateKey = formatJalaliDate(jy, jm, jd);
+            const weekdayName = WEEKDAYS[presentation.dayIndex];
+
+            elements.dayDetailsTitle.textContent = `${weekdayName}، ${toFaDigits(jd)} ${JALALI_MONTHS[jm - 1]}`;
+            elements.dayDetailsDate.textContent = formatJalaliDateFa(jy, jm, jd);
+
+            const chips = [];
+            const details = [];
+
+            if (presentation.isToday) {
+                chips.push(`<span class="detail-chip detail-chip--green">امروز</span>`);
+            }
+
+            if (state.mode === "official") {
+                const officialInfo = getOfficialInfo(dateKey, jy);
+
+                if (presentation.isFriday) {
+                    chips.push(`<span class="detail-chip detail-chip--red">جمعه</span>`);
+                }
+
+                if (officialInfo.holidayTitles.length) {
+                    chips.push(`<span class="detail-chip detail-chip--red">تعطیل رسمی</span>`);
+                }
+
+                if (officialInfo.eventTitles.length) {
+                    chips.push(`<span class="detail-chip">مناسبت رسمی</span>`);
+                }
+
+                const titleList = uniqueTexts([...officialInfo.holidayTitles, ...officialInfo.eventTitles]);
+                if (titleList.length) {
+                    details.push(titleList.join("؛ "));
+                } else if (presentation.isFriday) {
+                    details.push("تعطیلی هفتگی جمعه");
+                } else {
+                    details.push("برای این روز مناسبت رسمی ثبت نشده است.");
+                }
+            } else {
+                const workInfo = getWorkInfo(dateKey, presentation.dayIndex);
+
+                if (workInfo.type === "workingException") {
+                    chips.push(`<span class="detail-chip detail-chip--green">روز کاری استثنایی</span>`);
+                } else if (workInfo.type === "companyHoliday") {
+                    chips.push(`<span class="detail-chip detail-chip--orange">تعطیل سازمان</span>`);
+                } else if (workInfo.type === "weeklyHoliday") {
+                    chips.push(`<span class="detail-chip detail-chip--orange">تعطیلی هفتگی</span>`);
+                } else if (workInfo.type === "shiftHoliday") {
+                    chips.push(`<span class="detail-chip detail-chip--orange">تعطیل شیفت</span>`);
+                } else if (workInfo.type === "undefined") {
+                    chips.push(`<span class="detail-chip">وضعیت نامشخص</span>`);
+                } else {
+                    chips.push(`<span class="detail-chip">روز کاری</span>`);
+                }
+
+                if (presentation.isFriday) {
+                    chips.push(`<span class="detail-chip detail-chip--red">جمعه</span>`);
+                }
+
+                if (workInfo.titles.length) {
+                    details.push(workInfo.titles.join("؛ "));
+                } else if (workInfo.type === "undefined") {
+                    details.push("برنامه شیفت پنجشنبه هنوز برای این تاریخ تعریف نشده است.");
+                } else {
+                    details.push("روز کاری عادی بر اساس تنظیمات تقویم سازمان.");
+                }
+            }
+
+            elements.dayDetailsBody.innerHTML = `
+                ${chips.join("")}
+                <div class="detail-text">${escapeHtml(details.join(" "))}</div>
+            `;
+            elements.dayDetails.hidden = false;
+        }
+
+        function hideDayDetails() {
+            elements.dayDetails.hidden = true;
+        }
+
+
+        /* ============================================================
+           پیمایش ماه و Keyboard Navigation
+           ============================================================ */
+
+        function moveMonth(delta) {
+            let year = state.year;
+            let month = state.month + delta;
+
+            if (month > 12) {
+                month = 1;
+                year += 1;
+            } else if (month < 1) {
+                month = 12;
+                year -= 1;
+            }
+
+            if (year < safeYearMin || year > safeYearMax) return;
+
+            state.year = year;
+            state.month = month;
+            state.lastFocusedDateKey = null;
+            hideDayDetails();
+            renderCalendar();
+        }
+
+        function goToToday() {
+            if (todayJalali.jy < safeYearMin || todayJalali.jy > safeYearMax) return;
+            state.year = todayJalali.jy;
+            state.month = todayJalali.jm;
+            state.lastFocusedDateKey = formatJalaliDate(todayJalali.jy, todayJalali.jm, todayJalali.jd);
+            hideDayDetails();
+            renderCalendar();
+
+            requestAnimationFrame(() => {
+                const todayButton = elements.grid.querySelector(`[data-date="${state.lastFocusedDateKey}"]`);
+                if (todayButton) todayButton.focus();
+            });
+        }
+
+        function focusDate(jy, jm, jd) {
+            if (!isValidJalaliDate(jy, jm, jd)) return;
+            if (jy < safeYearMin || jy > safeYearMax) return;
+
+            state.year = jy;
+            state.month = jm;
+            const key = formatJalaliDate(jy, jm, jd);
+            state.lastFocusedDateKey = key;
+            renderCalendar();
+
+            requestAnimationFrame(() => {
+                const button = elements.grid.querySelector(`[data-date="${key}"]`);
+                if (button) {
+                    button.tabIndex = 0;
+                    button.focus();
+                }
+            });
+        }
+
+        function handleGridKeydown(event) {
+            const target = event.target.closest(".day-cell[data-date]");
+            if (!target) return;
+
+            let delta = null;
+            if (event.key === "ArrowLeft") delta = 1;
+            if (event.key === "ArrowRight") delta = -1;
+            if (event.key === "ArrowDown") delta = 7;
+            if (event.key === "ArrowUp") delta = -7;
+
+            if (delta === null) return;
+            event.preventDefault();
+
+            const jy = Number(target.dataset.year);
+            const jm = Number(target.dataset.month);
+            const jd = Number(target.dataset.day);
+            const next = addJalaliDays(jy, jm, jd, delta);
+            focusDate(next.jy, next.jm, next.jd);
+        }
+
+
+        /* ============================================================
+           Event Handlers
+           ============================================================ */
+
+        elements.officialModeButton.addEventListener("click", () => {
+            if (state.mode === "official") return;
+            state.mode = "official";
+            hideDayDetails();
+            renderCalendar();
+        });
+
+        elements.workModeButton.addEventListener("click", () => {
+            if (state.mode === "work") return;
+            state.mode = "work";
+            hideDayDetails();
+            renderCalendar();
+        });
+
+        elements.prevMonthButton.addEventListener("click", () => moveMonth(-1));
+        elements.nextMonthButton.addEventListener("click", () => moveMonth(1));
+        elements.todayButton.addEventListener("click", goToToday);
+
+        elements.monthSelect.addEventListener("change", event => {
+            state.month = Number(event.target.value);
+            state.lastFocusedDateKey = null;
+            hideDayDetails();
+            renderCalendar();
+        });
+
+        elements.yearSelect.addEventListener("change", event => {
+            state.year = Number(event.target.value);
+            state.lastFocusedDateKey = null;
+            hideDayDetails();
+            renderCalendar();
+        });
+
+        elements.grid.addEventListener("click", event => {
+            const button = event.target.closest(".day-cell[data-date]");
+            if (!button) return;
+
+            const jy = Number(button.dataset.year);
+            const jm = Number(button.dataset.month);
+            const jd = Number(button.dataset.day);
+            state.lastFocusedDateKey = button.dataset.date;
+            updateRovingTabindex(button.dataset.date);
+            showDayDetails(jy, jm, jd);
+        });
+
+        elements.grid.addEventListener("focusin", event => {
+            const button = event.target.closest(".day-cell[data-date]");
+            if (!button) return;
+            state.lastFocusedDateKey = button.dataset.date;
+            updateRovingTabindex(button.dataset.date);
+        });
+
+        elements.grid.addEventListener("keydown", handleGridKeydown);
+        elements.dayDetailsClose.addEventListener("click", hideDayDetails);
+
+
+        /* ============================================================
+           تست‌های داخلی سبک برای جلوگیری از خطاهای منطقی آشکار
+           این تست‌ها فقط در Console خطای واضح ثبت می‌کنند و UI را متوقف نمی‌کنند.
+           ============================================================ */
+
+        function runSelfTests() {
+            const tests = [];
+            const expect = (condition, message) => tests.push({ condition: Boolean(condition), message });
+
+            // 1) جایگاه اول فروردین چند سال مشخص با محاسبه مستقل JDN.
+            expect(weekdayIndex(1405, 1, 1) === 0, "اول فروردین ۱۴۰۵ باید شنبه باشد.");
+            expect(weekdayIndex(1404, 1, 1) === 6, "اول فروردین ۱۴۰۴ باید جمعه باشد.");
+
+            // 2 و 3) کبیسه و طول اسفند.
+            expect(isLeapJalaliYear(1399) && jalaliMonthLength(1399, 12) === 30, "اسفند ۱۳۹۹ باید ۳۰ روزه باشد.");
+            expect(!isLeapJalaliYear(1400) && jalaliMonthLength(1400, 12) === 29, "اسفند ۱۴۰۰ باید ۲۹ روزه باشد.");
+
+            // 4 و 5) عبور مرز سال.
+            const nextYear = addJalaliDays(1404, 12, 29, 1);
+            expect(nextYear.jy === 1405 && nextYear.jm === 1 && nextYear.jd === 1, "پیمایش اسفند به فروردین صحیح نیست.");
+            const prevYear = addJalaliDays(1405, 1, 1, -1);
+            expect(prevYear.jy === 1404 && prevYear.jm === 12 && prevYear.jd === 29, "پیمایش فروردین به اسفند سال قبل صحیح نیست.");
+
+            // 6 و 7) جمعه پیش‌فرض تعطیل و پنجشنبه پیش‌فرض کاری.
+            expect(NORMALIZED_CONFIG.weeklyHolidays.has(6), "جمعه باید در weeklyHolidays پیش‌فرض وجود داشته باشد.");
+            expect(!NORMALIZED_CONFIG.weeklyHolidays.has(5), "پنجشنبه نباید در weeklyHolidays پیش‌فرض وجود داشته باشد.");
+
+            // 9 و 10) تعطیلی موردی و اولویت روز کاری استثنایی روی جمعه.
+            const syntheticWorkConfig = {
+                weeklyHolidays: new Set([6]),
+                companyHolidays: new Map([["1405/05/20", ["تعطیلی آزمایشی"]]]),
+                workingExceptions: new Map([["1405/06/14", ["روز کاری آزمایشی"]]])
+            };
+            const companySample = getWorkInfo("1405/05/20", weekdayIndex(1405, 5, 20), syntheticWorkConfig);
+            expect(companySample.type === "companyHoliday", "تعطیلی موردی سازمان درست تشخیص داده نشد.");
+            const exceptionSample = getWorkInfo("1405/06/14", 6, syntheticWorkConfig);
+            expect(exceptionSample.type === "workingException" && exceptionSample.isWorking, "Working Exception نتوانست جمعه را کاری کند.");
+
+            // 11) شماره هفته: اگر سال از شنبه شروع شود، ۱ تا ۷ فروردین هفته ۱ و ۸ فروردین هفته ۲ است.
+            expect(jalaliWeekNumber(1405, 1, 1) === 1, "شماره هفته ابتدای سال صحیح نیست.");
+            expect(jalaliWeekNumber(1405, 1, 7) === 1, "شماره هفته پایان هفته اول صحیح نیست.");
+            expect(jalaliWeekNumber(1405, 1, 8) === 2, "شماره هفته دوم صحیح نیست.");
+
+            // 12) برنامه شیفت پنجشنبه‌ها: بدون وضعیت قبل از شروع، تعطیل/کاری متناوب بعد از آن.
+            const shiftTestConfig = {
+                weeklyHolidays: new Set([6]),
+                companyHolidays: new Map(),
+                workingExceptions: new Map(),
+                thursdayShiftStartJdn: j2d(1405, 5, 8)
+            };
+            const beforeShift = getWorkInfo("1405/05/01", weekdayIndex(1405, 5, 1), shiftTestConfig);
+            expect(beforeShift.type === "undefined", "قبل از شروع برنامه شیفت باید بدون وضعیت (undefined) باشد.");
+            const firstShiftThursday = getWorkInfo("1405/05/08", weekdayIndex(1405, 5, 8), shiftTestConfig);
+            expect(firstShiftThursday.type === "shiftHoliday" && !firstShiftThursday.isWorking, "اولین پنجشنبه (۸ مرداد) باید تعطیل شیفت باشد.");
+            const secondShiftThursday = getWorkInfo("1405/05/15", weekdayIndex(1405, 5, 15), shiftTestConfig);
+            expect(secondShiftThursday.type === "normal" && secondShiftThursday.isWorking, "پنجشنبه دوم (۱۵ مرداد) باید کاری باشد.");
+            const thirdShiftThursday = getWorkInfo("1405/05/22", weekdayIndex(1405, 5, 22), shiftTestConfig);
+            expect(thirdShiftThursday.type === "shiftHoliday", "پنجشنبه سوم (۲۲ مرداد) باید دوباره تعطیل شیفت باشد.");
+            expect(weekdayIndex(1405, 1, 7) === 6, "۷ فروردین ۱۴۰۵ باید جمعه باشد.");
+            const fridayBeforeShift = getWorkInfo("1405/01/07", 6, shiftTestConfig);
+            expect(fridayBeforeShift.type === "weeklyHoliday", "جمعه‌ها باید حتی قبل از شروع برنامه شیفت تعطیل باشند.");
+
+            const failed = tests.filter(test => !test.condition);
+            if (failed.length) {
+                failed.forEach(test => console.error(`خطای تست تقویم: ${test.message}`));
+            }
+        }
+
+
+        /* ============================================================
+           راه‌اندازی
+           ============================================================ */
+
+        buildSelectOptions();
+        runSelfTests();
+        renderCalendar();
+    </script>
+</body>
+</html>

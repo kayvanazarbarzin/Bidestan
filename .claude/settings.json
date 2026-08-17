@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/K1/.agents/skills/ui-ux-pro-max/**)",
+      "Bash(python scripts/search.py \"soft ui subtle shadow card elevation\" --domain style -n 2)",
+      "Bash(python scripts/search.py \"micro interaction hover transition button\" --domain ux -n 3)",
+      "Bash(python scripts/search.py \"select dropdown custom styling\" --domain ux -n 2)"
+    ]
+  }
+}

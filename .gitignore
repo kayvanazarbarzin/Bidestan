@@ -1,0 +1,13 @@
+# Local tool settings
+.claude/settings.local.json
+
+# Project archives
+*.rar
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

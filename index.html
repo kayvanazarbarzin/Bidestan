@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#074a34">
+  <meta name="description" content="پرتال سامانه‌های سازمانی شرکت صنایع غذایی بیدستان">
+  <title>پرتال سامانه‌های سازمانی | شرکت صنایع غذایی بیدستان</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container">
+        <div class="header-card">
+          <div class="brand">
+            <img class="brand-logo" src="assets/images/bidestan-logo.jpg" alt="لوگوی شرکت صنایع غذایی بیدستان">
+            <div class="brand-copy">
+              <h1>پرتال سامانه‌های سازمانی</h1>
+              <p>شرکت صنایع غذایی بیدستان</p>
+            </div>
+          </div>
+          <div class="datetime" aria-label="تاریخ و ساعت جاری">
+            <span class="time" id="currentTime">--:--:--</span>
+            <span class="date" id="currentDate">در حال دریافت تاریخ...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-card">
+            <div class="hero-pattern" aria-hidden="true"></div>
+            <div class="hero-content">
+              <p class="hero-eyebrow">درگاه داخلی خدمات دیجیتال سازمان</p>
+              <h2>دسترسی سریع، یکپارچه و مطمئن به سامانه‌های سازمانی</h2>
+              <p>سامانه‌های اصلی مورد استفاده همکاران در یک صفحه متمرکز شده‌اند تا دسترسی روزمره سریع‌تر و ساده‌تر انجام شود.</p>
+              <div class="hero-stats" aria-label="ویژگی‌های پرتال">
+                <span class="hero-pill">شبکه داخلی <span lang="en">AMGB</span></span>
+                <span class="hero-pill">بدون وابستگی اینترنتی</span>
+                <span class="hero-pill">سازگار با <span lang="en">Chrome</span> و <span lang="en">Edge</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="systems-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-title">
+              <h2 id="systems-title">سامانه‌های سازمانی</h2>
+              <p>برای ورود، سامانه موردنظر را انتخاب کنید.</p>
+            </div>
+            <span class="section-count" id="servicesCount"></span>
+          </div>
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="resources-title">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-title">
+              <h2 id="resources-title">خدمات فناوری اطلاعات</h2>
+              <p>زیرساخت لازم برای توسعه خدمات داخلی از هم‌اکنون در صفحه در نظر گرفته شده است.</p>
+            </div>
+          </div>
+          <div class="resources-grid">
+            <div class="resource-card"><strong>ثبت و پیگیری تیکت</strong><span>درخواست پشتیبانی، خرابی، دسترسی و خدمات IT</span><span class="resource-state">آماده اتصال به Service Desk</span></div>
+            <div class="resource-card"><strong>دانلود نرم‌افزارها</strong><span>ابزارها و نرم‌افزارهای مورد تأیید واحد فناوری اطلاعات</span><span class="resource-state">آماده تعریف لینک</span></div>
+            <div class="resource-card"><strong>راهنمای کاربران</strong><span>دستورالعمل‌های کاربردی سامانه‌ها و خدمات سازمان</span><span class="resource-state">آماده انتشار محتوا</span></div>
+            <div class="resource-card"><strong>ارتباط با فناوری اطلاعات</strong><span>اطلاعات تماس و مسیرهای ارتباطی واحد فناوری اطلاعات</span><span class="resource-state">آماده تکمیل اطلاعات</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="اطلاعیه واحد فناوری اطلاعات">
+        <div class="container">
+          <div class="notice">
+            <span class="notice-mark" aria-hidden="true"></span>
+            <div><strong>اطلاعیه واحد فناوری اطلاعات</strong><p>این بخش برای نمایش اطلاعیه‌های نگهداری، قطعی برنامه‌ریزی‌شده، تغییرات سامانه‌ها و پیام‌های مهم فناوری اطلاعات در نظر گرفته شده است.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-card">
+          <div class="footer-brand"><strong>شرکت صنایع غذایی بیدستان</strong><span>واحد فناوری اطلاعات · <span id="year"></span></span></div>
+          <div class="footer-slogan">فناوری پایدار، اطلاعات امن، کسب‌وکار پیوسته</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/services.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
